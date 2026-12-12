@@ -1,0 +1,25 @@
+.file {
+  font-family: "sora";
+  font-size: 0.7rem;
+  font-weight: 500;
+  width: 211px;
+
+  &::file-selector-button {
+    font-family: "sora";
+    font-weight: 700;
+    font-size: 0.75rem;
+    background-color: var(--control-color);
+    color: var(--muted-text-color);
+
+    padding: 0.21rem 1rem 0.21rem 1rem;
+    margin-right: 0.5rem;
+    border-radius: 2px;
+    border: 0;
+
+    transition: 500ms;
+  }
+
+  &::file-selector-button:hover {
+    background-color: var(--accent-color);
+  }
+}

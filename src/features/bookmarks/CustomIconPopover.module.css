@@ -1,0 +1,24 @@
+.popover {
+  width: 100%;
+  height: 100%;
+
+  background-color: var(--panel-color);
+}
+
+.title {
+  font-family: "roboto";
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--title-color);
+  margin: 0;
+  padding: 10px 13px;
+}
+
+.content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  color: var(--muted-text-color);
+  padding: 10px;
+}

@@ -5,7 +5,7 @@ import type { SettingsService } from "../../settings/settingsService";
 import AmPmFormat from "./options/ampmformat";
 import BackgroundImage from "./options/image/imageUpload";
 import Colors from "./options/colors";
-import Bookmark from "./options/bookmark";
+import { BookmarkOptions as Bookmark } from "../../features/bookmarks/BookmarkOptions";
 import SupportMe from "./options/supportMe";
 import Timezone from "./options/timezone";
 import RangeOptions from "./options/rangeOptions";

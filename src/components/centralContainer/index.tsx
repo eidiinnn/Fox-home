@@ -1,4 +1,4 @@
-import BookmarkList from "./parts/bookmark/BookmarkList";
+import { BookmarkList } from "../../features/bookmarks/BookmarkList";
 import ClockComponent from "./parts/clockComponent";
 import GetImage from "../../image/getImage";
 import { usePreference } from "../../settings/hooks";

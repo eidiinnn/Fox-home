@@ -108,7 +108,7 @@ export const removeBookmark = (index: number) =>
 
 export const openIconPopover = (index: number) =>
   click(within(bookmarkRow(index)).getByText("Custom Icon"));
-const popover = () => find(document.body, "#propoover");
+const popover = () => find(document.body, ".MuiPopover-root");
 export const chooseIconFile = (file: File) =>
   fireEvent.change(find(popover(), 'input[type="file"]'), {
     target: { files: [file] },

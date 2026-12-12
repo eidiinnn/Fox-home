@@ -45,7 +45,8 @@ import {
   FaPalette,
 } from "react-icons/fa";
 
-export const iconsList: [domain: string, icon: IconType][] = [
+// Icon by domain, without "www.".
+export const KNOWN_ICONS = new Map<string, IconType>([
   ["discord.com", FaDiscord],
   ["github.com", FaGithub],
   ["reddit.com", FaReddit],
@@ -95,4 +96,4 @@ export const iconsList: [domain: string, icon: IconType][] = [
   ["pinterest.com", FaPinterest],
   ["soundcloud.com", FaSoundcloud],
   ["color.adobe.com", FaPalette],
-];
+]);

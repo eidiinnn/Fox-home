@@ -1,0 +1,19 @@
+.remove {
+  font-size: 0.85em;
+  color: var(--control-color);
+
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  transition: 500ms;
+
+  &:hover {
+    color: var(--accent-color);
+  }
+
+  & > svg {
+    margin-left: 0.1rem;
+    font-size: 1.3rem;
+  }
+}

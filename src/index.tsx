@@ -10,7 +10,7 @@ import { createSettingsStore } from "./settings/store";
 import { browserStorage } from "./storage/browserStorage";
 
 import styles from "./index.module.css";
-import "./style/global.css";
+import "./shared/global.css";
 
 const store = createSettingsStore(browserStorage.loadPreferences());
 const service = createSettingsService(store, browserStorage);

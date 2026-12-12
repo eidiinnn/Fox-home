@@ -1,0 +1,29 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  align-items: left;
+  margin-bottom: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.row {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.compact {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--title-color);
+}
+
+.compactTitle {
+  font-size: 0.75rem;
+}
