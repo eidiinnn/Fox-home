@@ -34,4 +34,6 @@ Specs implementadas ficam como histórico. Se o comportamento mudar depois, crie
 
 | ID | Título | Status |
 | --- | --- | --- |
-| [001](001-migracao-typescript/spec.md) | Migração para TypeScript | Rascunho |
+| [001](001-migracao-typescript/spec.md) | Migração para TypeScript | Cancelada (substituída pela 002) |
+| [002](002-typescript-solid-clean-code/spec.md) | TypeScript, SOLID, clean code e atualização dos módulos | Aprovada |
+| [003](003-correcao-de-bugs/spec.md) | Correção dos bugs conhecidos | Rascunho |

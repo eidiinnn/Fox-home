@@ -1,6 +1,6 @@
 # 001: Migração para TypeScript
 
-Status: Rascunho
+Status: Cancelada (substituída pela [002](../002-typescript-solid-clean-code/spec.md), que une a migração à refatoração)
 Criada em: 2026-12-12
 
 ## Problema

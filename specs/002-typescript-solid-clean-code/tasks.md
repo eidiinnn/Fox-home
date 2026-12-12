@@ -1,0 +1,56 @@
+# 002: Tarefas
+
+Plano: [plan.md](plan.md)
+
+Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa termina com `test` e `build` passando; a partir da T11, também `typecheck`; a partir da T16, também `lint`. Cada tarefa é pelo menos um commit.
+
+## Fase 1: proteger (PR 1)
+
+- [ ] **T01:** Instalar as dependências atuais e validar o ponto de partida. Verificar: `npm run build` passa sem alterações; guardar esse build fora do repositório e anotar abaixo o tamanho do JavaScript com gzip.
+- [ ] **T02 (RF-01 a RF-08):** Escrever testes de comportamento contra o JavaScript atual, usando o aplicativo por fora. Verificar: `npm test` passa.
+- [ ] **T03 (RF-06):** Capturar as telas de referência do build da T01, com dados e hora fixos, nas larguras do plano. Verificar: repetir a captura dá o mesmo resultado.
+
+## Fase 2: atualizar (PR 2)
+
+- [ ] **T04 (RNF-15):** Remover `dexie-react-hooks` e `web-vitals`; passar os pacotes de teste para desenvolvimento.
+- [ ] **T05 (RNF-18):** Trocar `react-scripts` por Vite e Vitest, ainda com React 17 e com pacotes de teste compatíveis com ele. Verificar: os testes da T02 passam com as mesmas expectativas e `build/` carrega como extensão.
+- [ ] **T06 (RF-04, RF-05):** Substituir `react-live-clock` e `react-file-base64` por código próprio. Verificar: 12 e 24 horas, meia-noite, meio-dia e os 592 fusos no Chrome.
+- [ ] **T07 (RNF-20, RF-06):** Trocar styled-components por CSS Modules, uma tela por commit: global e tela inicial, depois configurações. Verificar: CA-12.
+- [ ] **T08 (RNF-14):** Atualizar React, React Redux, Redux, MUI, Emotion e Testing Library.
+- [ ] **T09 (RNF-14, RF-01):** Atualizar o Dexie. Verificar: dados gravados pelo build da T01 carregam na mesma origem.
+- [ ] **T10 (RNF-14, RF-07):** Atualizar os módulos restantes. Verificar: envio e recorte de imagem no Chrome; CA-09, exceto pelo `redux`, que sai na T18.
+
+## Fase 3: converter (PR 3)
+
+- [ ] **T11 (RNF-04):** Instalar TypeScript e tipos; criar `tsconfig.json` (`strict`, `allowJs`), declarações em `src/types/` e o script `typecheck`.
+- [ ] **T12 (RNF-02):** Criar os tipos das configurações e da mídia, e aplicá-los ao estado atual.
+- [ ] **T13:** Converter `redux/` e `indexDB/`; remover `image/dbFunctions.js`.
+- [ ] **T14:** Converter `image/` e `components/centralContainer/`.
+- [ ] **T15 (RNF-01, RNF-02):** Converter `components/settings/`, `index.js` e os testes; remover `allowJs`. Verificar: não há `.js` em `src/`, supressões proibidas nem `any` explícito.
+
+## Fase 4: reestruturar (PR 4)
+
+- [ ] **T16 (RNF-04, RNF-11):** Configurar o ESLint e o script `lint` com as regras do plano. As que o código ainda viola entram como aviso.
+- [ ] **T17 (RNF-08, RF-01):** Criar a interface `SettingsStorage` e `storage/`. Verificar: testes leem e gravam o formato exato da 0.1.18.
+- [ ] **T18 (RNF-03, RNF-05, RNF-19, RF-03, RF-08):** Criar os slices, o `settingsService` e o store com Redux Toolkit; conectar tudo em `index.tsx`; remover `redux` das dependências diretas. Verificar: CA-02; slices e serviço testados com persistência falsa; nenhum aviso de serialização ou de alteração do estado.
+- [ ] **T19 (RNF-10, RNF-21):** Criar `shared/` com os controles comuns e as cores base.
+- [ ] **T20 (RNF-05, RNF-06, RNF-09, RF-05):** Criar `features/bookmarks/`: regras puras com testes unitários, ícones conhecidos em lista e interface dividida em lista, linha e popover.
+- [ ] **T21 (RNF-09, RF-07):** Criar `features/background/`: escolha da imagem em um só lugar e constantes nomeadas no envio.
+- [ ] **T22 (RNF-06, RF-04):** Criar `features/clock/`. Verificar: as mesmas 592 opções de fuso, na mesma ordem.
+- [ ] **T23 (RNF-06, RF-06):** Criar `features/appearance/`, com os controles deslizantes em lista.
+- [ ] **T24 (RNF-07, RNF-21):** Montar `app/` e remover as pastas antigas.
+
+## Fechamento (PR 4)
+
+- [ ] **T25 (RNF-05 a RNF-21):** Transformar os avisos de lint em erros e fazer a revisão final. Verificar: CA-01 a CA-06 e CA-09 a CA-12, com o resultado do CA-05 registrado abaixo.
+- [ ] **T26 (RF-01):** Comparar com o build da T01 no Chrome, usando os mesmos dados. Verificar: CA-07 e CA-08.
+- [ ] **T27:** Atualizar `CLAUDE.md` e `README.md` com as ferramentas, os comandos e a estrutura; mudar a spec para `Implementada`.
+
+## Tamanho do JavaScript (gzip)
+
+- Original: a preencher na T01.
+- Final: a preencher na T25.
+
+## Revisão final (CA-05)
+
+A preencher na T25.
