@@ -39,7 +39,7 @@ Versões consultadas no npm em 2026-12-12. Conferir de novo na instalação.
 | `react-avatar-editor` | 12 | 16.0 | |
 | `react-icons` | 4 | 5.7 | Conferir se os ícones usados mantiveram o nome |
 | `react-colorful`, `colord` | 5.5, 2.9 | 5.9, 2.14 | |
-| `extract-domain` | 2 | 5.0 | Exige `psl`; conferir se a API mudou |
+| `extract-domain` | 2 | Removido | A versão 5 mudou as regras; vira função própria com `psl` 1.15, carregado sob demanda |
 | `react-image-file-resizer` | 0.4.7 | 0.4.8 | Última versão, de 2022; não depende do React |
 | `gh-pages` | 3 | 6.3 | |
 | `@testing-library/react` | 12 | 16.3 | Vai para desenvolvimento, com `@testing-library/dom` |
@@ -201,7 +201,7 @@ interface SettingsService {
 
 ## Impacto
 
-- **Dependências:** as da tabela, mais `fake-indexeddb`, `@types/react`, `@types/react-dom` e `@types/node` para desenvolvimento, e `psl` em produção, exigida pelo `extract-domain`.
+- **Dependências:** as da tabela, mais `fake-indexeddb`, `@types/react`, `@types/react-dom` e `@types/node` para desenvolvimento, e `psl` em produção, que antes vinha por dependência indireta.
 - **Build:** `index.html` sai de `public/` para a raiz, sem `%PUBLIC_URL%`. O Vite usa `base: "./"`, `outDir: "build"` e a porta 3000.
 - **Dados salvos:** nenhum campo muda de nome ou formato.
 

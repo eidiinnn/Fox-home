@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import extractDomain from "extract-domain";
+import { isBookmarkUrl } from "./bookmarkUrl";
 import { readAsDataUrl } from "./readAsDataUrl";
 import Popover from '@mui/material/Popover';
 import Button from '@mui/material/Button';
@@ -14,10 +14,11 @@ export default function Bookmark() {
   const bookmark = useSelector((state) => state.bookmarkLinks);
   const customIcons = useSelector((state) => state.customIcons);
 
-  function correctUrlIndicator(event) {
-    !extractDomain(event.target.value, { tld: true })
-      ? (event.target.style.outline = "2px solid #e01f5d")
-      : (event.target.style.outline = "2px solid #1FE0A2");
+  async function correctUrlIndicator({ target }) {
+    const url = target.value;
+    const isValid = await isBookmarkUrl(url);
+    if (target.value !== url) return;
+    target.style.outline = `2px solid ${isValid ? "#1FE0A2" : "#e01f5d"}`;
   }
 
   function inputOnChange(event, index) {

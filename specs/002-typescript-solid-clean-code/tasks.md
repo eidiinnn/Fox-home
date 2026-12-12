@@ -18,7 +18,7 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 - [x] **T07 (RNF-20, RF-06):** Trocar styled-components por CSS Modules, uma tela por commit: global e tela inicial, depois configurações. Verificar: CA-12.
 - [x] **T08 (RNF-14):** Atualizar React, React Redux, Redux, MUI, Emotion e Testing Library.
 - [x] **T09 (RNF-14, RF-01):** Atualizar o Dexie. Verificar: dados gravados pelo build da T01 carregam na mesma origem.
-- [ ] **T10 (RNF-14, RF-07):** Atualizar os módulos restantes. Verificar: envio e recorte de imagem no Chrome; CA-09, exceto pelo `redux`, que sai na T18.
+- [x] **T10 (RNF-14, RF-07):** Atualizar os módulos restantes. Verificar: envio e recorte de imagem no Chrome; CA-09, exceto pelo `redux`, que sai na T18.
 
 ## Fase 3: converter (PR 3)
 
@@ -52,6 +52,8 @@ Fica fora do repositório, em `Documents/fox-home-referencia/`:
 
 - `build-0.1.18/`: build original.
 - `capturas-0.1.18/`: 56 capturas de tela.
+- `capturas-fase-2/`: as mesmas telas ao fim da fase 2. As fases 3 e 4 devem ser idênticas a elas.
+- `migracao.mjs`, `fusos.mjs`, `contorno.mjs`, `extensao.mjs`: dados da 0.1.18 no build novo, os 592 fusos, validação dos favoritos e carregamento como extensão.
 - `verificar.mjs`: abre um build no Edge, confere RF-06 (valores zero) e RF-07 (envio e recorte), que o jsdom não consegue testar, e compara as capturas. Uso: `node verificar.mjs <build> <saída> capturas-0.1.18`.
 
 O recorte é salvo na resolução da imagem, com a proporção de 300x350, e não em 300x350 pixels.
@@ -59,11 +61,14 @@ O recorte é salvo na resolução da imagem, com a proporção de 300x350, e nã
 ## Diferenças encontradas
 
 - **Fusos (T06):** o `react-live-clock` trazia uma tabela de fusos de 2021. Com `Intl`, 22 fusos que mudaram de regra desde então passam a mostrar a hora certa, como Cidade do México, Cairo e Teerã. `US/Pacific-New` não existia na tabela antiga e agora funciona.
+- **Seletor de cores (T10):** o `react-colorful` 5.9 arredonda a posição do marcador de outro jeito, com deslocamento de cerca de 1 pixel em 36 capturas do menu. As demais são idênticas.
+- **`extract-domain` (T10):** a versão 5 devolve uma Promise e aceita endereços que a 2 recusava, então o contorno do campo ficaria sempre verde. Foi substituída por `bookmarkUrl.js`, que usa o `psl` e dá as mesmas respostas da 0.1.18.
 - **Testes e navegador (T05):** pacotes antigos podem funcionar no Vitest e falhar no build do Vite. Toda troca de módulo é conferida também com `verificar.mjs`.
 
 ## Tamanho do JavaScript (gzip)
 
 - Original: 269.734 bytes (963.295 sem compressão), medido com `gzip -9`.
+- Fim da fase 2: 186,6 kB, mais 44,3 kB do `psl`, carregados só ao editar um favorito.
 - Final: a preencher na T25.
 
 ## Revisão final (CA-05)
