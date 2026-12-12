@@ -1,5 +1,5 @@
-import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useState, type ChangeEvent, type MouseEvent } from "react";
+import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
 import { isBookmarkUrl } from "./bookmarkUrl";
 import { readAsDataUrl } from "./readAsDataUrl";
 import Popover from '@mui/material/Popover';
@@ -10,28 +10,31 @@ import controls from "./controls.module.css";
 import styles from "./bookmark.module.css";
 
 export default function Bookmark() {
-  const dispatch = useDispatch();
-  const bookmark = useSelector((state) => state.bookmarkLinks);
-  const customIcons = useSelector((state) => state.customIcons);
+  const dispatch = useSettingsDispatch();
+  const bookmark = useSettings((state) => state.bookmarkLinks);
+  const customIcons = useSettings((state) => state.customIcons);
 
-  async function correctUrlIndicator({ target }) {
+  async function correctUrlIndicator(target: HTMLInputElement) {
     const url = target.value;
     const isValid = await isBookmarkUrl(url);
     if (target.value !== url) return;
     target.style.outline = `2px solid ${isValid ? "#1FE0A2" : "#e01f5d"}`;
   }
 
-  function inputOnChange(event, index) {
+  function inputOnChange(
+    event: ChangeEvent<HTMLInputElement>,
+    index: number
+  ) {
     const change = [...bookmark];
     change[index] = event.target.value;
     dispatch({ type: "SET_STATE_ITEM", item: "bookmarkLinks", value: change });
-    correctUrlIndicator(event);
+    correctUrlIndicator(event.target);
   }
 
-  function inputRemove(index) {
+  function inputRemove(index: number) {
     const bookmarkToDispatch = [...bookmark];
 
-    const customIconChange = [...customIcons];
+    const customIconChange = [...(customIcons ?? [])];
     const domainIndex = customIconChange
       .map((v) => v.domain)
       .indexOf(bookmarkToDispatch[index]);
@@ -63,17 +66,15 @@ export default function Bookmark() {
     dispatch({ type: "SET_STATE_ITEM", item: "bookmarkLinks", value: change });
   }
 
-  async function addCustomIconToAUrl(event) {
-    const [file] = event.target.files;
+  async function addCustomIconToAUrl(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
     if (!file || !urlToCustom) return;
     if (file.type !== 'image/png' && file.type !== 'image/jpeg' && file.type !== 'image/svg+xml') {
       return alert('You can use only png and jpg image formats.');
     }
 
     const icon = await readAsDataUrl(file);
-    let customIconsToDispatch;
-    if (Array.isArray(customIcons)) customIconsToDispatch = [...customIcons];
-    else customIconsToDispatch = [];
+    const customIconsToDispatch = [...(customIcons ?? [])];
 
     const domainIndex = customIconsToDispatch.map((v) => v.domain).indexOf(urlToCustom);
     if (domainIndex >= 0) customIconsToDispatch[domainIndex].icon = icon;
@@ -88,7 +89,7 @@ export default function Bookmark() {
   }
 
   function iconRemove() {
-    if (!customIcons || !Array.isArray(customIcons) || !urlToCustom) return null;
+    if (!customIcons || !urlToCustom) return null;
 
     const customIconsToDispatch = [...customIcons];
     const domainIndex = customIconsToDispatch.map((v) => v.domain).indexOf(urlToCustom);
@@ -105,10 +106,10 @@ export default function Bookmark() {
   }
 
 
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [urlToCustom, seturlToCustom] = React.useState(null)
+  const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+  const [urlToCustom, seturlToCustom] = useState<string | null>(null);
 
-  const handleClick = (event) => {
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     seturlToCustom((event.currentTarget.dataset.url || null))
     setAnchorEl(event.currentTarget);
   };

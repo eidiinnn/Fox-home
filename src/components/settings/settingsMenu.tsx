@@ -1,6 +1,5 @@
-import React from "react";
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSettings, useSettingsDispatch } from "../../redux/hooks";
 
 import AmPmFormat from "./options/ampmformat";
 import BackgroundImage from "./options/image/imageUpload";
@@ -18,8 +17,8 @@ import controls from "./options/controls.module.css";
 import styles from "./settingsMenu.module.css";
 
 export default function SettingsMenu() {
-  const dispatch = useDispatch();
-  const textIconColor = useSelector((state) => state.textIconColor);
+  const dispatch = useSettingsDispatch();
+  const textIconColor = useSettings((state) => state.textIconColor);
 
   function buttonSave() {
     dispatch({ type: "SAVE_SETTINGS" });

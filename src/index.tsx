@@ -1,4 +1,4 @@
-import React from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Provider } from "react-redux";
@@ -11,8 +11,8 @@ import GetImage from "./image/getImage";
 import styles from "./index.module.css";
 import "./style/global.css";
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
     <Provider store={store}>
       <GetImage type="background" />
       <div className={styles.page}>
@@ -20,5 +20,5 @@ createRoot(document.getElementById("root")).render(
         <CentralContainer />
       </div>
     </Provider>
-  </React.StrictMode>
+  </StrictMode>
 );

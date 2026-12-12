@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./supportMe.module.css";
 import { FaSmile } from "react-icons/fa";
 

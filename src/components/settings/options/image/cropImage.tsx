@@ -1,19 +1,25 @@
-import React, { useState } from "react";
-import AvatarEditor from "react-avatar-editor";
+import { useState } from "react";
+import AvatarEditor, { type AvatarEditorRef } from "react-avatar-editor";
 
 import { IoMdAdd, IoMdRemove } from "react-icons/io";
 import controls from "../controls.module.css";
 import styles from "./cropImage.module.css";
 
-export default function CropImage(props) {
+interface CropImageProps {
+  imageToCrop: string | null;
+  onSave: (cropImage: Blob) => void;
+}
+
+export default function CropImage(props: CropImageProps) {
   const image = props.imageToCrop;
-  const [imageEvent, setImageEvent] = useState(null);
+  const [imageEvent, setImageEvent] = useState<AvatarEditorRef | null>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [scale, setScale] = useState(1);
 
   if (!image) return null;
 
   function onClickButton() {
+    if (!imageEvent) return;
     const canvas = imageEvent.getImage().toDataURL();
     fetch(canvas)
       .then((res) => res.blob())
@@ -43,7 +49,7 @@ export default function CropImage(props) {
           max="3"
           step="0.01"
           value={scale}
-          onChange={(e) => setScale(e.target.value)}
+          onChange={(e) => setScale(Number(e.target.value))}
         />
         <IoMdAdd />
       </div>

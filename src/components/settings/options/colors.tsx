@@ -1,17 +1,18 @@
-import React from "react";
-
-import { useSelector, useDispatch } from "react-redux";
+import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 
 import controls from "./controls.module.css";
 import styles from "./colors.module.css";
 
 export default function Colors() {
-  const dispatch = useDispatch();
-  const backgroundColor = useSelector((state) => state.backgroundColor);
-  const textIconColor = useSelector((state) => state.textIconColor);
+  const dispatch = useSettingsDispatch();
+  const backgroundColor = useSettings((state) => state.backgroundColor);
+  const textIconColor = useSettings((state) => state.textIconColor);
 
-  function setColor(color, item) {
+  function setColor(
+    color: string,
+    item: "backgroundColor" | "textIconColor"
+  ) {
     dispatch({
       type: "SET_STATE_ITEM",
       item: item,
@@ -41,7 +42,6 @@ export default function Colors() {
         <div className={styles.column}>
           <div className={styles.columnTitle}>Icons and Clock</div>
           <HexColorPicker
-            placeholder="Hex Color"
             color={textIconColor}
             onChange={(color) => setColor(color, "textIconColor")}
           />

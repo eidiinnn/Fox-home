@@ -6,7 +6,9 @@ Depende de: [002](../002-typescript-solid-clean-code/spec.md) implementada
 
 ## Problema
 
-A leitura do código original mostrou quatro possíveis bugs, ainda não reproduzidos. Um quinto (RF-05) apareceu em teste durante a 002. A 002 reescreve os trechos onde eles estão, então alguns podem deixar de existir.
+A leitura do código original mostrou quatro possíveis bugs, ainda não reproduzidos. Um quinto (RF-05) apareceu em teste durante a 002. O erro do RF-01 já não ocorre desde a T15 da 002, mas falta conferir se o ícone do favorito removido também é apagado.
+
+A 002 reescreve os trechos onde eles estão, então alguns podem deixar de existir.
 
 Sobre o SVG: o seletor do ícone personalizado não filtra formatos, porque o pacote usado antes ignorava o filtro. A validação aceita PNG, JPG e SVG, mas a mensagem de erro só cita PNG e JPG.
 

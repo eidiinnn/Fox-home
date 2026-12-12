@@ -26,7 +26,7 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 - [x] **T12 (RNF-02):** Criar os tipos das configurações e da mídia, e aplicá-los ao estado atual.
 - [x] **T13:** Converter `redux/` e `indexDB/`; remover `image/dbFunctions.js`.
 - [x] **T14:** Converter `image/` e `components/centralContainer/`.
-- [ ] **T15 (RNF-01, RNF-02):** Converter `components/settings/`, `index.js` e os testes; remover `allowJs`. Verificar: não há `.js` em `src/`, supressões proibidas nem `any` explícito.
+- [x] **T15 (RNF-01, RNF-02):** Converter `components/settings/`, `index.js` e os testes; remover `allowJs`. Verificar: não há `.js` em `src/`, supressões proibidas nem `any` explícito.
 
 ## Fase 4: reestruturar (PR 4)
 
@@ -63,6 +63,8 @@ O recorte é salvo na resolução da imagem, com a proporção de 300x350, e nã
 - **Fusos (T06):** o `react-live-clock` trazia uma tabela de fusos de 2021. Com `Intl`, 22 fusos que mudaram de regra desde então passam a mostrar a hora certa, como Cidade do México, Cairo e Teerã. `US/Pacific-New` não existia na tabela antiga e agora funciona.
 - **Seletor de cores (T10):** o `react-colorful` 5.9 arredonda a posição do marcador de outro jeito, com deslocamento de cerca de 1 pixel em 36 capturas do menu. As demais são idênticas.
 - **`extract-domain` (T10):** a versão 5 devolve uma Promise e aceita endereços que a 2 recusava, então o contorno do campo ficaria sempre verde. Foi substituída por `bookmarkUrl.js`, que usa o `psl` e dá as mesmas respostas da 0.1.18.
+- **Endereço inválido (T14):** na 0.1.18, digitar só `/` em um favorito derruba a página, porque o código lê um resultado nulo. O TypeScript obriga a tratar esse caso, e o favorito passa a ficar oculto.
+- **Remover favorito cedo (T15):** pelo mesmo motivo, remover um favorito antes de os ícones carregarem não lança mais erro. A 003 ainda precisa conferir se o ícone dele é apagado.
 - **Testes e navegador (T05):** pacotes antigos podem funcionar no Vitest e falhar no build do Vite. Toda troca de módulo é conferida também com `verificar.mjs`.
 
 ## Tamanho do JavaScript (gzip)

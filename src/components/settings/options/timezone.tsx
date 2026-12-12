@@ -1,14 +1,13 @@
-import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
 
 import controls from "./controls.module.css";
 import styles from "./timezone.module.css";
 
 export default function Timezone() {
-  const timezone = useSelector((state) => state.timezone);
-  const dispatch = useDispatch();
+  const timezone = useSettings((state) => state.timezone);
+  const dispatch = useSettingsDispatch();
 
-  function setTimezoneValue(value) {
+  function setTimezoneValue(value: string) {
     dispatch({ type: "SET_STATE_ITEM", item: "timezone", value: value });
   }
 

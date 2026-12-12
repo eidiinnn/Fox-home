@@ -185,7 +185,7 @@ describe("bookmarks (RF-05)", () => {
     writeSettings({ bookmarkLinks: [GITHUB] });
     await app.loadApp();
     for (let total = 1; total < 6; total++) {
-      app.click(app.addBookmarkButton());
+      app.click(app.addBookmarkButton()!);
     }
 
     expect(app.bookmarkInputs()).toHaveLength(6);

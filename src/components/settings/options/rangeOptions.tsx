@@ -1,21 +1,36 @@
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
+import type { RangeValue } from "../../../redux/types";
 import controls from "./controls.module.css";
 
-export default function BorderRadius() {
-  const dispatch = useDispatch();
+interface RangeOption {
+  title: string;
+  step: string;
+  min: string;
+  max: string;
+  state: RangeValue;
+  setState: RangeSetting;
+}
 
-  function setBorderRadius(value, stateName) {
+type RangeSetting =
+  | "borderRadius"
+  | "blurLevel"
+  | "backgroundColorOpacity"
+  | "backdropFilterBlur";
+
+export default function BorderRadius() {
+  const dispatch = useSettingsDispatch();
+
+  function setBorderRadius(value: string, stateName: RangeSetting) {
     dispatch({ type: "SET_STATE_ITEM", item: stateName, value: value });
   }
 
-  const options = [
+  const options: RangeOption[] = [
     {
       title: "Container Corners",
       step: "0.2",
       min: "0",
       max: "50",
-      state: useSelector((state) => state.borderRadius),
+      state: useSettings((state) => state.borderRadius),
       setState: "borderRadius",
     },
     {
@@ -23,7 +38,7 @@ export default function BorderRadius() {
       step: "0.1",
       min: "0",
       max: "10",
-      state: useSelector((state) => state.blurLevel),
+      state: useSettings((state) => state.blurLevel),
       setState: "blurLevel",
     },
     {
@@ -31,7 +46,7 @@ export default function BorderRadius() {
       step: "0.05",
       min: "0",
       max: "1",
-      state: useSelector((state) => state.backgroundColorOpacity),
+      state: useSettings((state) => state.backgroundColorOpacity),
       setState: "backgroundColorOpacity",
     },
     {
@@ -39,7 +54,7 @@ export default function BorderRadius() {
       step: "0.05",
       min: "0",
       max: "25",
-      state: useSelector((state) => state.backdropFilterBlur),
+      state: useSettings((state) => state.backdropFilterBlur),
       setState: "backdropFilterBlur",
     },
   ];

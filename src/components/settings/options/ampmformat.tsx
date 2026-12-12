@@ -1,11 +1,10 @@
-import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
 import controls from "./controls.module.css";
 import styles from "./ampmformat.module.css";
 
 export default function AmPmFormat() {
-  const dispatch = useDispatch();
-  const formatSetting = useSelector((state) => state.AmPmTimerFormat);
+  const dispatch = useSettingsDispatch();
+  const formatSetting = useSettings((state) => state.AmPmTimerFormat);
 
   function AmPmSwitchOnChange() {
     const change = formatSetting === true ? false : true;

@@ -1,14 +1,12 @@
-import React from "react";
-
 import CentralContainer from "../centralContainer";
 
 import styles from "./preview.module.css";
-import { useSelector } from "react-redux";
+import { useSettings } from "../../redux/hooks";
 import defaultImage from "../../image/defaultImage.jpg";
 
 export default function Preview() {
-  const imageFromDB = useSelector((state) => state.imagesFromDB);
-  const blurLevel = useSelector((state) => state.blurLevel);
+  const imageFromDB = useSettings((state) => state.imagesFromDB);
+  const blurLevel = useSettings((state) => state.blurLevel);
 
   function getTheImage() {
     if(imageFromDB && imageFromDB.image && imageFromDB.cropImage){

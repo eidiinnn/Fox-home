@@ -3,7 +3,7 @@ const END_OF_HOST = /[/:?#]/;
 // Returns the host of an address such as "https://site.com/page" or
 // "www.site.com". An address without protocol needs something before the domain,
 // so "site.com" alone has no host: as a link, it would be a relative path.
-function findHost(url) {
+function findHost(url: string): string | null {
   const firstDot = url.indexOf(".", 1);
   if (firstDot < 0) return null;
 
@@ -17,7 +17,7 @@ function findHost(url) {
   return address.slice(beforeLastDot.search(/[^/@]*$/));
 }
 
-export async function isBookmarkUrl(url) {
+export async function isBookmarkUrl(url: string): Promise<boolean> {
   const host = findHost(url);
   if (!host) return false;
 
