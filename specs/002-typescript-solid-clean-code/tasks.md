@@ -35,15 +35,15 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 - [x] **T18 (RNF-03, RNF-05, RNF-19, RF-03, RF-08):** Criar os slices, o `settingsService` e o store com Redux Toolkit; conectar tudo em `index.tsx`; remover `redux` das dependências diretas. Verificar: CA-02; slices e serviço testados com persistência falsa; nenhum aviso de serialização ou de alteração do estado.
 - [x] **T19 (RNF-10, RNF-21):** Criar `shared/` com os controles comuns e as cores base.
 - [x] **T20 (RNF-05, RNF-06, RNF-09, RF-05):** Criar `features/bookmarks/`: regras puras com testes unitários, ícones conhecidos em lista e interface dividida em lista, linha e popover.
-- [ ] **T21 (RNF-09, RF-07):** Criar `features/background/`: escolha da imagem em um só lugar e constantes nomeadas no envio.
-- [ ] **T22 (RNF-06, RF-04):** Criar `features/clock/`. Verificar: as mesmas 592 opções de fuso, na mesma ordem.
-- [ ] **T23 (RNF-06, RF-06):** Criar `features/appearance/`, com os controles deslizantes em lista.
-- [ ] **T24 (RNF-07, RNF-21):** Montar `app/` e remover as pastas antigas.
+- [x] **T21 (RNF-09, RF-07):** Criar `features/background/`: escolha da imagem em um só lugar e constantes nomeadas no envio.
+- [x] **T22 (RNF-06, RF-04):** Criar `features/clock/`. Verificar: as mesmas 592 opções de fuso, na mesma ordem.
+- [x] **T23 (RNF-06, RF-06):** Criar `features/appearance/`, com os controles deslizantes em lista.
+- [x] **T24 (RNF-07, RNF-21):** Montar `app/` e remover as pastas antigas.
 
 ## Fechamento (PR 4)
 
 - [ ] **T25 (RNF-05 a RNF-21):** Transformar os avisos de lint em erros e fazer a revisão final. Verificar: CA-01 a CA-06 e CA-09 a CA-12, com o resultado do CA-05 registrado abaixo.
-- [ ] **T26 (RF-01):** Comparar com o build da T01 no Chrome, usando os mesmos dados. Verificar: CA-07 e CA-08.
+- [x] **T26 (RF-01):** Comparar com o build da T01 no Chrome, usando os mesmos dados. Verificar: CA-07 e CA-08.
 - [ ] **T27:** Atualizar `CLAUDE.md` e `README.md` com as ferramentas, os comandos e a estrutura; mudar a spec para `Implementada`.
 
 ## Referência da versão 0.1.18
@@ -71,8 +71,17 @@ O recorte é salvo na resolução da imagem, com a proporção de 300x350, e nã
 
 - Original: 269.734 bytes (963.295 sem compressão), medido com `gzip -9`.
 - Fim da fase 2: 186,6 kB, mais 44,3 kB do `psl`, carregados só ao editar um favorito.
-- Final: a preencher na T25.
+- Final: 190,2 kB, mais 44,0 kB do `psl` sob demanda. A abertura carrega 29% menos JavaScript que a 0.1.18.
 
 ## Revisão final (CA-05)
 
-A preencher na T25.
+| Requisito | Resultado |
+| --- | --- |
+| RNF-06 | Controles, ícones e fusos são listas: `rangeControls.ts`, `knownIcons.ts` e `timezones.ts` |
+| RNF-07 | Componentes recebem só o que usam; `SettingsMenu` recebe três funções, e não o serviço |
+| RNF-09 | Escolha da imagem só em `useBackground.ts`; ícones personalizados só em `customIcons.ts` |
+| RNF-10 | Valores nomeados (`MAX_BOOKMARKS`, `MAX_WIDTH`, `REMOVED_ICON`); componentes com nome do que fazem |
+| RNF-12 | Nenhum export nem classe CSS sem uso |
+| RNF-13 | Uma única interface, `SettingsStorage`, que resolve o ciclo de importação e permite testar sem navegador |
+
+**Pendente (CA-04, RNF-11):** `src/app/app.test.ts` tem 275 linhas, acima do limite de 200. Por isso `max-lines` ainda é aviso, e não erro. Todos os outros arquivos respeitam o limite. Falta dividir o arquivo por assunto, sem mudar expectativas, ou isentar os testes do limite.

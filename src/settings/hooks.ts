@@ -11,3 +11,5 @@ export const usePreference = <Name extends keyof Preferences>(name: Name) =>
 
 export const useMedia = <Name extends keyof Media>(name: Name) =>
   useSettings((state) => state.media[name]);
+
+export const usePreferences = () => useSettings((state) => state.preferences);

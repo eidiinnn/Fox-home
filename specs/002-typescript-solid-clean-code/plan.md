@@ -52,16 +52,17 @@ Versões consultadas no npm em 2026-12-12. Conferir de novo na instalação.
 ```
 src/
   index.tsx          cria storage, store e serviço; renderiza o App
-  app/               App, store, HomePanel, SettingsMenu, Preview
+  app/               App, HomePanel, SettingsMenu, Preview
   features/
     appearance/      cores e controles deslizantes
     background/      imagem de fundo, envio e recorte
     bookmarks/       lista, ícones e edição de favoritos
     clock/           relógio, formato e fuso
-  settings/          slices, padrões, serviço e interface de persistência
+  settings/          slices, store, padrões, serviço e interface de persistência
   storage/           único lugar com Dexie e localStorage
   shared/            botão, controle deslizante, chave, linha de opção, cores base
-  types/             declarações de pacotes sem tipos
+  testing/           apoio aos testes
+  types/             declarações de tipos que faltam
 ```
 
 Cada arquivo `.module.css` fica ao lado do componente que o usa. Testes também ficam ao lado do código; os da fase 1 ficam em `src/app/`.
@@ -158,7 +159,7 @@ interface SettingsService {
 
 | Hoje | Depois |
 | --- | --- |
-| `redux/` | `settings/` e `app/store.ts` |
+| `redux/` | `settings/` |
 | `indexDB/indexDbFunctions.js` | `storage/` |
 | `image/dbFunctions.js` | Removido: ninguém importa |
 | `image/getImage.js` | `features/background/`: um hook escolhe a imagem e há um componente para cada uso, sem `switch` |

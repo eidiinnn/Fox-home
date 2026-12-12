@@ -19,3 +19,14 @@ Este repositório segue o fluxo descrito em `specs/README.md`. Antes de mexer no
 - `npm test`: testes (Vitest); `npm test -- run` roda uma vez e sai
 - `npm run typecheck`: checagem de tipos
 - `npm run lint`: ESLint, incluindo as regras de quem pode importar quem
+
+## Estrutura de `src/`
+
+- `app/`: monta a tela inicial e o menu com as peças das funcionalidades
+- `features/`: `appearance`, `background`, `bookmarks` e `clock`; uma não importa a outra
+- `settings/`: estado (Redux Toolkit), serviço de salvar e descartar, e a interface de persistência
+- `storage/`: único lugar com Dexie e `localStorage`; o formato salvo não pode mudar sem migração
+- `shared/`: controles comuns, sem conhecer o resto do projeto
+- `testing/`: apoio aos testes; `appPage.ts` é o único que sabe onde as coisas estão na página
+
+Os estilos são CSS Modules ao lado do componente. Valores escolhidos pelo usuário entram como variáveis CSS.

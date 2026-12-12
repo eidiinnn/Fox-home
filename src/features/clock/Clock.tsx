@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { usePreference } from "../../../settings/hooks";
-
+import { usePreference } from "../../settings/hooks";
+import { classNames } from "../../shared/classNames";
+import styles from "./Clock.module.css";
 import { formatTime } from "./formatTime";
-import styles from "./clockComponent.module.css";
 
 const TICK_MS = 1000;
 
-export default function ClockComponent() {
+export function Clock() {
   const twelveHours = usePreference("AmPmTimerFormat");
   const timezone = usePreference("timezone");
   const [now, setNow] = useState(() => new Date());
@@ -17,7 +17,7 @@ export default function ClockComponent() {
   }, []);
 
   return (
-    <div className={`${styles.clock} ${twelveHours ? styles.twelveHours : ""}`}>
+    <div className={classNames(styles.clock, twelveHours && styles.twelveHours)}>
       <time>{formatTime(now, { twelveHours, timezone })}</time>
     </div>
   );

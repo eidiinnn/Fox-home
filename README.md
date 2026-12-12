@@ -17,20 +17,26 @@ Click on the :gear: to see the settings options.
 <img src="https://i.imgur.com/V0PXdg3.jpg" style="max-width: 100%;" > 
 
 
-## React Commands :computer:
+## Commands :computer:
 
 #### `npm start`
 
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The page will reload when you make changes.
 
 #### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Builds the app with Vite to the `build` folder, which can also be loaded as a Chrome extension.
+
+#### `npm test`
+
+Runs the tests with Vitest.
+
+#### `npm run typecheck` and `npm run lint`
+
+Check the types and the code rules.
 
 #### `npm run deploy`
 Publish the homepage on github pages

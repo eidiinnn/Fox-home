@@ -34,10 +34,10 @@ export default tseslint.config(
         "error",
         { ignoreRestSiblings: true },
       ],
-      "import-x/no-cycle": "warn",
-      "import-x/no-restricted-paths": ["warn", { zones: layers }],
+      "import-x/no-cycle": "error",
+      "import-x/no-restricted-paths": ["error", { zones: layers }],
       "max-lines": ["warn", 200],
-      complexity: ["warn", 10],
+      complexity: ["error", 10],
     },
   },
   {
@@ -45,12 +45,12 @@ export default tseslint.config(
     ignores: ["src/storage/**", "src/testing/**", "src/setupTests.ts"],
     rules: {
       "no-restricted-imports": [
-        "warn",
+        "error",
         { name: "dexie", message: "Only src/storage talks to IndexedDB." },
       ],
-      "no-restricted-globals": ["warn", "localStorage", "indexedDB"],
+      "no-restricted-globals": ["error", "localStorage", "indexedDB"],
       "no-restricted-properties": [
-        "warn",
+        "error",
         { object: "window", property: "localStorage" },
         { object: "window", property: "indexedDB" },
       ],
