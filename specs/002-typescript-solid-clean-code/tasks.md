@@ -23,7 +23,7 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 ## Fase 3: converter (PR 3)
 
 - [x] **T11 (RNF-04):** Instalar TypeScript e tipos; criar `tsconfig.json` (`strict`, `allowJs`), declarações em `src/types/` e o script `typecheck`.
-- [ ] **T12 (RNF-02):** Criar os tipos das configurações e da mídia, e aplicá-los ao estado atual.
+- [x] **T12 (RNF-02):** Criar os tipos das configurações e da mídia, e aplicá-los ao estado atual.
 - [ ] **T13:** Converter `redux/` e `indexDB/`; remover `image/dbFunctions.js`.
 - [ ] **T14:** Converter `image/` e `components/centralContainer/`.
 - [ ] **T15 (RNF-01, RNF-02):** Converter `components/settings/`, `index.js` e os testes; remover `allowJs`. Verificar: não há `.js` em `src/`, supressões proibidas nem `any` explícito.
