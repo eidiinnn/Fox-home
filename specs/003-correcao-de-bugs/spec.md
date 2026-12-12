@@ -8,6 +8,8 @@ Depende de: [002](../002-typescript-solid-clean-code/spec.md) implementada
 
 A leitura do código original mostrou quatro possíveis bugs, ainda não reproduzidos. A 002 reescreve os trechos onde eles estão, então alguns podem deixar de existir.
 
+Sobre o SVG: o seletor do ícone personalizado não filtra formatos, porque o pacote usado antes ignorava o filtro. A validação aceita PNG, JPG e SVG, mas a mensagem de erro só cita PNG e JPG.
+
 ## Objetivo
 
 Cada bug da lista está corrigido e coberto por teste, ou descartado com a comprovação de que não ocorre mais.

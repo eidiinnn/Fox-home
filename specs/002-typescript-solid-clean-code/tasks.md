@@ -12,9 +12,9 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 
 ## Fase 2: atualizar (PR 2)
 
-- [ ] **T04 (RNF-15):** Remover `dexie-react-hooks` e `web-vitals`; passar os pacotes de teste para desenvolvimento.
-- [ ] **T05 (RNF-18):** Trocar `react-scripts` por Vite e Vitest, ainda com React 17 e com pacotes de teste compatíveis com ele. Verificar: os testes da T02 passam com as mesmas expectativas e `build/` carrega como extensão.
-- [ ] **T06 (RF-04, RF-05):** Substituir `react-live-clock` e `react-file-base64` por código próprio. Verificar: 12 e 24 horas, meia-noite, meio-dia e os 592 fusos no Chrome.
+- [x] **T04 (RNF-15):** Remover `dexie-react-hooks` e `web-vitals`; passar os pacotes de teste para desenvolvimento.
+- [x] **T05 (RNF-18):** Trocar `react-scripts` por Vite e Vitest, ainda com React 17 e com pacotes de teste compatíveis com ele. Verificar: os testes da T02 passam com as mesmas expectativas e `build/` carrega como extensão.
+- [x] **T06 (RF-04, RF-05):** Substituir `react-live-clock` e `react-file-base64` por código próprio. Verificar: 12 e 24 horas, meia-noite, meio-dia e os 592 fusos no Chrome.
 - [ ] **T07 (RNF-20, RF-06):** Trocar styled-components por CSS Modules, uma tela por commit: global e tela inicial, depois configurações. Verificar: CA-12.
 - [ ] **T08 (RNF-14):** Atualizar React, React Redux, Redux, MUI, Emotion e Testing Library.
 - [ ] **T09 (RNF-14, RF-01):** Atualizar o Dexie. Verificar: dados gravados pelo build da T01 carregam na mesma origem.
@@ -55,6 +55,11 @@ Fica fora do repositório, em `Documents/fox-home-referencia/`:
 - `verificar.mjs`: abre um build no Edge, confere RF-06 (valores zero) e RF-07 (envio e recorte), que o jsdom não consegue testar, e compara as capturas. Uso: `node verificar.mjs <build> <saída> capturas-0.1.18`.
 
 O recorte é salvo na resolução da imagem, com a proporção de 300x350, e não em 300x350 pixels.
+
+## Diferenças encontradas
+
+- **Fusos (T06):** o `react-live-clock` trazia uma tabela de fusos de 2021. Com `Intl`, 22 fusos que mudaram de regra desde então passam a mostrar a hora certa, como Cidade do México, Cairo e Teerã. `US/Pacific-New` não existia na tabela antiga e agora funciona.
+- **Testes e navegador (T05):** pacotes antigos podem funcionar no Vitest e falhar no build do Vite. Toda troca de módulo é conferida também com `verificar.mjs`.
 
 ## Tamanho do JavaScript (gzip)
 

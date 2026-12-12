@@ -1,7 +1,8 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import "fake-indexeddb/auto";
 
-// jsdom has no structuredClone. Blobs are immutable, so sharing them is safe.
+// structuredClone cannot copy the Blobs of jsdom. They are immutable, so sharing
+// them is safe.
 function cloneForIndexedDb(value) {
   if (value instanceof Blob || value === null || typeof value !== "object")
     return value;
@@ -10,7 +11,7 @@ function cloneForIndexedDb(value) {
     Object.entries(value).map(([key, item]) => [key, cloneForIndexedDb(item)])
   );
 }
-global.structuredClone = cloneForIndexedDb;
+globalThis.structuredClone = cloneForIndexedDb;
 
 // The app updates itself outside of events (clock, IndexedDB), and React 17
 // warns about each update in tests. Every other error is still shown.

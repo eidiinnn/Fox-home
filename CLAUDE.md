@@ -1,6 +1,6 @@
 # Fox Home
 
-Página de nova aba para navegadores (extensão Chrome, Manifest V3), feita em React 17 + Create React App.
+Página de nova aba para navegadores (extensão Chrome, Manifest V3), feita em React 17 + Vite.
 
 ## Spec-driven development
 
@@ -16,4 +16,4 @@ Este repositório segue o fluxo descrito em `specs/README.md`. Antes de mexer no
 
 - `npm start`: desenvolvimento em http://localhost:3000
 - `npm run build`: gera `build/`, que também é o conteúdo da extensão
-- `npm test`: testes (Jest via react-scripts)
+- `npm test`: testes (Vitest); `npm test -- run` roda uma vez e sai

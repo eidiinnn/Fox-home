@@ -36,9 +36,19 @@ export const DEFAULT_SETTINGS = {
   timezone: "",
 };
 
+// Dexie keeps the first `indexedDB` it sees, so the global object stays the same
+// and only the data behind it is replaced.
+let factory = new IDBFactory();
+globalThis.indexedDB = {
+  open: (...args) => factory.open(...args),
+  deleteDatabase: (...args) => factory.deleteDatabase(...args),
+  databases: () => factory.databases(),
+  cmp: (a, b) => factory.cmp(a, b),
+};
+
 export function resetBrowserData() {
   localStorage.clear();
-  global.indexedDB = new IDBFactory();
+  factory = new IDBFactory();
 }
 
 export function writeSettings(changes = {}) {

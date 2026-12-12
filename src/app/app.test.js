@@ -22,8 +22,8 @@ beforeEach(() => {
 });
 
 describe("first use (RF-02)", () => {
-  test("uses and stores the default settings", () => {
-    app.loadApp();
+  test("uses and stores the default settings", async () => {
+    await app.loadApp();
 
     expect(readSettings()).toEqual(DEFAULT_SETTINGS);
     expect(app.bookmarkUrls()).toEqual(DEFAULT_SETTINGS.bookmarkLinks);
@@ -36,7 +36,7 @@ describe("first use (RF-02)", () => {
 });
 
 describe("saved data (RF-01, RF-08)", () => {
-  test("applies the saved settings on the first render", () => {
+  test("applies the saved settings on the first render", async () => {
     writeSettings({
       bookmarkLinks: ["https://example.com/"],
       AmPmTimerFormat: true,
@@ -45,7 +45,7 @@ describe("saved data (RF-01, RF-08)", () => {
       timezone: "Asia/Tokyo",
       customImage: true,
     });
-    app.loadApp();
+    await app.loadApp();
 
     expect(app.bookmarkUrls()).toEqual(["https://example.com/"]);
     expect(app.clockSwitch()).toBeChecked();
@@ -59,7 +59,7 @@ describe("saved data (RF-01, RF-08)", () => {
       new Blob(["full"], { type: "image/full" }),
       new Blob(["crop"], { type: "image/crop" })
     );
-    app.loadApp();
+    await app.loadApp();
 
     await app.waitFor(() =>
       expect(app.centralImage()).toBe("blob:image/crop")
@@ -68,15 +68,15 @@ describe("saved data (RF-01, RF-08)", () => {
 
   test("loads the saved custom icons", async () => {
     await writeCustomIcon(GITHUB, ICON);
-    app.loadApp();
+    await app.loadApp();
 
     await app.waitFor(() => expect(app.bookmarkIcon(GITHUB)).toBe("custom"));
   });
 });
 
 describe("save and discard (RF-03)", () => {
-  test("opens and closes the menu", () => {
-    app.loadApp();
+  test("opens and closes the menu", async () => {
+    await app.loadApp();
     expect(app.menu()).not.toBeVisible();
     app.openMenu();
     expect(app.menu()).toBeVisible();
@@ -87,8 +87,8 @@ describe("save and discard (RF-03)", () => {
     expect(app.menu()).not.toBeVisible();
   });
 
-  test("shows changes at once but stores them only when saving", () => {
-    app.loadApp();
+  test("shows changes at once but stores them only when saving", async () => {
+    await app.loadApp();
     app.change(app.slider("Background Blur"), "5");
     app.change(app.bookmarkInputs()[0], "https://example.com/");
 
@@ -107,13 +107,13 @@ describe("save and discard (RF-03)", () => {
       customIcons: null,
     });
 
-    app.loadApp();
+    await app.loadApp();
     expect(app.slider("Background Blur")).toHaveValue("5");
     expect(app.bookmarkUrls()[0]).toBe("https://example.com/");
   });
 
-  test("goes back to the saved settings when discarding", () => {
-    app.loadApp();
+  test("goes back to the saved settings when discarding", async () => {
+    await app.loadApp();
     app.change(app.slider("Container Opacity"), "0");
     app.change(app.colorInput("Background"), "#ff0000");
     app.discard();
@@ -125,11 +125,11 @@ describe("save and discard (RF-03)", () => {
     expect(readSettings()).toEqual(DEFAULT_SETTINGS);
   });
 
-  test("keeps the extreme value of a slider", () => {
-    app.loadApp();
+  test("keeps the extreme value of a slider", async () => {
+    await app.loadApp();
     app.change(app.slider("Container Opacity"), "0");
     app.save();
-    app.loadApp();
+    await app.loadApp();
 
     expect(app.slider("Container Opacity")).toHaveValue("0");
   });
@@ -143,18 +143,18 @@ describe("clock (RF-04)", () => {
     ["morning", 9, 30, "09:30", "09:30 AM"],
     ["noon", 12, 0, "12:00", "12:00 PM"],
     ["afternoon", 13, 5, "13:05", "01:05 PM"],
-  ])("shows %s in both formats", (_, hour, minute, full, half) => {
+  ])("shows %s in both formats", async (_, hour, minute, full, half) => {
     app.freezeTime(new Date(2026, 0, 15, hour, minute));
-    app.loadApp();
+    await app.loadApp();
 
     expect(app.clockText()).toBe(full);
     app.click(app.clockSwitch());
     expect(app.clockText()).toBe(half);
   });
 
-  test("uses the chosen timezone, and the local one for Auto", () => {
+  test("uses the chosen timezone, and the local one for Auto", async () => {
     app.freezeTime(new Date(2026, 0, 15, 13, 5));
-    app.loadApp();
+    await app.loadApp();
     app.change(app.timezoneSelect(), "Asia/Tokyo");
     const tokyo = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Tokyo",
@@ -167,8 +167,8 @@ describe("clock (RF-04)", () => {
     expect(app.clockText()).toBe("13:05");
   });
 
-  test("offers the same timezones in the same order", () => {
-    app.loadApp();
+  test("offers the same timezones in the same order", async () => {
+    await app.loadApp();
     const options = [...app.timezoneSelect().options];
 
     expect(options).toHaveLength(592);
@@ -181,9 +181,9 @@ describe("clock (RF-04)", () => {
 });
 
 describe("bookmarks (RF-05)", () => {
-  test("allows up to 6 links and hides the empty ones", () => {
+  test("allows up to 6 links and hides the empty ones", async () => {
     writeSettings({ bookmarkLinks: [GITHUB] });
-    app.loadApp();
+    await app.loadApp();
     for (let total = 1; total < 6; total++) {
       app.click(app.addBookmarkButton());
     }
@@ -193,7 +193,7 @@ describe("bookmarks (RF-05)", () => {
     expect(app.bookmarkUrls()).toEqual([GITHUB]);
   });
 
-  test("picks the icon by domain, or the first letter", () => {
+  test("picks the icon by domain, or the first letter", async () => {
     writeSettings({
       bookmarkLinks: [
         "https://www.reddit.com/r/all",
@@ -202,7 +202,7 @@ describe("bookmarks (RF-05)", () => {
         "www.site.com",
       ],
     });
-    app.loadApp();
+    await app.loadApp();
 
     expect(app.bookmarkIcon("https://www.reddit.com/r/all")).toBe("known");
     expect(app.bookmarkIcon("https://mail.google.com/")).toBe("known");
@@ -211,7 +211,7 @@ describe("bookmarks (RF-05)", () => {
   });
 
   test("stores a custom icon only when saving", async () => {
-    app.loadApp();
+    await app.loadApp();
     app.openIconPopover(1);
     app.chooseIconFile(pngFile());
 
@@ -226,7 +226,7 @@ describe("bookmarks (RF-05)", () => {
 
   test("refuses other file formats", async () => {
     const alert = app.mockAlert();
-    app.loadApp();
+    await app.loadApp();
     app.openIconPopover(1);
     app.chooseIconFile(new File(["x"], "x.gif", { type: "image/gif" }));
 
@@ -240,7 +240,7 @@ describe("bookmarks (RF-05)", () => {
 
   test("removes a custom icon", async () => {
     await writeCustomIcon(GITHUB, ICON);
-    app.loadApp();
+    await app.loadApp();
     await app.waitFor(() => expect(app.bookmarkIcon(GITHUB)).toBe("custom"));
     app.openIconPopover(1);
     app.removeCustomIcon();
@@ -253,7 +253,7 @@ describe("bookmarks (RF-05)", () => {
 
   test("removes a bookmark and its custom icon", async () => {
     await writeCustomIcon(GITHUB, ICON);
-    app.loadApp();
+    await app.loadApp();
     await app.waitFor(() => expect(app.bookmarkIcon(GITHUB)).toBe("custom"));
     app.removeBookmark(1);
 
@@ -264,7 +264,7 @@ describe("bookmarks (RF-05)", () => {
 
   test("brings the custom icon back when discarding", async () => {
     await writeCustomIcon(GITHUB, ICON);
-    app.loadApp();
+    await app.loadApp();
     await app.waitFor(() => expect(app.bookmarkIcon(GITHUB)).toBe("custom"));
     app.removeBookmark(1);
     app.discard();

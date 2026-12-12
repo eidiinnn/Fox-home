@@ -1,7 +1,7 @@
 import React from "react";
-import FileBase64 from 'react-file-base64';
 import { useSelector, useDispatch } from "react-redux";
 import extractDomain from "extract-domain";
+import { readAsDataUrl } from "./readAsDataUrl";
 import Popover from '@mui/material/Popover';
 import Button from '@mui/material/Button';
 
@@ -70,19 +70,21 @@ export default function Bookmark() {
     dispatch({ type: "SET_STATE_ITEM", item: "bookmarkLinks", value: change });
   }
 
-  function addCustomIconToAUrl(image) {
-    if(!urlToCustom) return null
-    if (image.file.type !== 'image/png' && image.file.type !== 'image/jpeg' && image.file.type !== 'image/svg+xml') {
+  async function addCustomIconToAUrl(event) {
+    const [file] = event.target.files;
+    if (!file || !urlToCustom) return;
+    if (file.type !== 'image/png' && file.type !== 'image/jpeg' && file.type !== 'image/svg+xml') {
       return alert('You can use only png and jpg image formats.');
     }
 
+    const icon = await readAsDataUrl(file);
     let customIconsToDispatch;
     if (Array.isArray(customIcons)) customIconsToDispatch = [...customIcons];
     else customIconsToDispatch = [];
 
     const domainIndex = customIconsToDispatch.map((v) => v.domain).indexOf(urlToCustom);
-    if (domainIndex >= 0) customIconsToDispatch[domainIndex].icon = image.base64;
-    else customIconsToDispatch.push({ domain: urlToCustom, icon: image.base64 });
+    if (domainIndex >= 0) customIconsToDispatch[domainIndex].icon = icon;
+    else customIconsToDispatch.push({ domain: urlToCustom, icon });
 
     dispatch({
       type: "SET_STATE_ITEM",
@@ -181,11 +183,7 @@ export default function Bookmark() {
         <CustomIconPopoverContainer>
           <CustomIconPopoverTitles>Custom icon</CustomIconPopoverTitles>
           <BookmarkInputsContainer customIconContainer>
-            <FileBase64
-              type='file'
-              accept='.png, .jpg'
-              onDone={addCustomIconToAUrl}
-            />
+            <input type='file' onChange={addCustomIconToAUrl} />
             <BookmarkInputRemove onClick={iconRemove}>
               Remove the custom icon
               <IoIosCloseCircle />

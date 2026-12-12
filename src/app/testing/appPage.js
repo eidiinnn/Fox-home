@@ -1,31 +1,26 @@
 // The only place that knows how the app is loaded and where things are on the
 // page. A refactor may change this file, but never the expectations in the tests.
-import { configure, fireEvent, within, waitFor } from "@testing-library/react";
+import { act, fireEvent, within, waitFor } from "@testing-library/react";
+import ReactDOM from "react-dom";
+import { vi } from "vitest";
 
-// Every load gets fresh modules, like a new tab. Events have to go through the
-// `act` of that same copy of React.
-export function loadApp() {
+// Every load gets a fresh copy of the app modules, like a new tab.
+export async function loadApp() {
+  const previousRoot = document.getElementById("root");
+  if (previousRoot) ReactDOM.unmountComponentAtNode(previousRoot);
   document.body.innerHTML = '<div id="root"></div>';
-  jest.isolateModules(() => {
-    const { act } = require("react-dom/test-utils");
-    configure({ eventWrapper: (fire) => act(() => void fire()) });
-    act(() => {
-      require("../../index");
-    });
+  vi.resetModules();
+  await act(async () => {
+    await import("../../index");
   });
 }
 
-export function freezeTime(date) {
-  jest.useFakeTimers("modern");
-  jest.setSystemTime(date);
-}
-
-export function unfreezeTime() {
-  jest.useRealTimers();
-}
+// Freezes only the date; timers keep running.
+export const freezeTime = (date) => vi.setSystemTime(date);
+export const unfreezeTime = () => vi.useRealTimers();
 
 export function mockAlert() {
-  return jest.spyOn(window, "alert").mockImplementation(() => {});
+  return vi.spyOn(window, "alert").mockImplementation(() => {});
 }
 
 // Makes the URL of a Blob predictable: "blob:" followed by its type.

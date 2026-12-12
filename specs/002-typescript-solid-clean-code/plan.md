@@ -42,10 +42,10 @@ Versões consultadas no npm em 2026-12-12. Conferir de novo na instalação.
 | `extract-domain` | 2 | 5.0 | Exige `psl`; conferir se a API mudou |
 | `react-image-file-resizer` | 0.4.7 | 0.4.8 | Última versão, de 2022; não depende do React |
 | `gh-pages` | 3 | 6.3 | |
-| `@testing-library/react`, `user-event` | 12, 13 | 16.3, 14.6 | Vão para desenvolvimento, com `@testing-library/dom` |
+| `@testing-library/react` | 12 | 16.3 | Vai para desenvolvimento, com `@testing-library/dom` |
 | `react-live-clock` | 5 | Removido | Não suporta o React 19; vira componente próprio com `Intl.DateTimeFormat` |
 | `react-file-base64` | 1.0.3 | Removido | Declara suporte só ao React 15; vira `FileReader` |
-| `dexie-react-hooks`, `web-vitals` | 1, 2 | Removidos | Não são usados |
+| `dexie-react-hooks`, `web-vitals`, `user-event` | 1, 2, 13 | Removidos | Não são usados |
 
 ## Estrutura final
 
@@ -217,5 +217,7 @@ interface SettingsService {
 | CA-12 | Capturas no Chrome em 800, 1000, 1300, 1600 e 1920 px, que cobrem os pontos de quebra 900, 1144, 1403 e 1750 |
 
 ## Conformidade com a constituição
+
+Os fusos corrigidos pela T06 mudam a hora exibida em 22 regiões. É consequência de usar os dados atuais do navegador, e reproduzir a tabela antiga manteria horas erradas.
 
 Uma exceção ao princípio 5: a alteração direta do estado em `bookmark.js` é corrigida aqui, porque o Redux Toolkit não a permite. Não se espera efeito visível.
