@@ -1,21 +1,20 @@
-import React from "react";
 import BookmarkList from "./parts/bookmark/BookmarkList";
 import ClockComponent from "./parts/clockComponent";
 import GetImage from "../../image/getImage";
-import { useSelector } from "react-redux";
+import { useSettings } from "../../redux/hooks";
 import { colord } from "colord";
 
 import styles from "./centralContainer.module.css";
 
 export default function CentralContainer() {
-  const backgroundColor = useSelector((state) => state.backgroundColor);
-  const backgroundColorOpacity = useSelector(
+  const backgroundColor = useSettings((state) => state.backgroundColor);
+  const backgroundColorOpacity = useSettings(
     (state) => state.backgroundColorOpacity
   );
 
-  const borderRadius = useSelector((state) => state.borderRadius);
-  const textIconColor = useSelector((state) => state.textIconColor);
-  const backdropFilterBlur = useSelector((state) => state.backdropFilterBlur);
+  const borderRadius = useSettings((state) => state.borderRadius);
+  const textIconColor = useSettings((state) => state.textIconColor);
+  const backdropFilterBlur = useSettings((state) => state.backdropFilterBlur);
 
   function getRgbaOrHex() {
     return !backgroundColorOpacity

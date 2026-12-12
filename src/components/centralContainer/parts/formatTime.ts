@@ -1,5 +1,13 @@
 // An empty timezone means the one of the browser.
-export function formatTime(date, { twelveHours, timezone }) {
+interface ClockFormat {
+  twelveHours: boolean;
+  timezone: string;
+}
+
+export function formatTime(
+  date: Date,
+  { twelveHours, timezone }: ClockFormat
+): string {
   const parts = new Intl.DateTimeFormat("en-US", {
     hour: "2-digit",
     minute: "2-digit",

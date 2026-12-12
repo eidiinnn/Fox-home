@@ -1,3 +1,4 @@
+import type { IconType } from "react-icons";
 import { SiNotion, SiGmail, SiNubank } from "react-icons/si";
 import { RiNetflixFill } from "react-icons/ri";
 import {
@@ -44,7 +45,7 @@ import {
   FaPalette,
 } from "react-icons/fa";
 
-export const iconsList = [
+export const iconsList: [domain: string, icon: IconType][] = [
   ["discord.com", FaDiscord],
   ["github.com", FaGithub],
   ["reddit.com", FaReddit],
