@@ -8,7 +8,7 @@ const FEATURES = ["appearance", "background", "bookmarks", "clock"];
 const layers = [
   { target: "./src/shared", from: "./src", except: ["./shared"] },
   { target: "./src/settings", from: "./src", except: ["./settings", "./shared"] },
-  { target: "./src/storage", from: "./src", except: ["./storage", "./settings"] },
+  { target: "./src/storage", from: "./src", except: ["./storage", "./settings", "./testing"] },
   ...FEATURES.map((feature) => ({
     target: `./src/features/${feature}`,
     from: "./src",
@@ -42,7 +42,7 @@ export default tseslint.config(
   },
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/storage/**", "src/app/testing/**", "src/setupTests.ts"],
+    ignores: ["src/storage/**", "src/testing/**", "src/setupTests.ts"],
     rules: {
       "no-restricted-imports": [
         "warn",

@@ -19,7 +19,7 @@ export async function loadApp() {
   document.body.innerHTML = '<div id="root"></div>';
   vi.resetModules();
   await act(async () => {
-    await import("../../index");
+    await import("../index");
   });
 }
 

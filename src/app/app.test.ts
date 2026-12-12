@@ -9,8 +9,8 @@ import {
   writeBackground,
   writeCustomIcon,
   writeSettings,
-} from "./testing/browserData";
-import * as app from "./testing/appPage";
+} from "../testing/browserData";
+import * as app from "../testing/appPage";
 
 const ICON = "data:image/png;base64,aWNvbg==";
 const GITHUB = "https://github.com/";
