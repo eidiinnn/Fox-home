@@ -7,7 +7,7 @@
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^9.6.0",
     "colord": "^2.9.2",
-    "dexie": "^3.2.1",
+    "dexie": "^4.4.7",
     "extract-domain": "^2.4.1",
     "react": "^19.3.1",
     "react-avatar-editor": "^16.0.0",
