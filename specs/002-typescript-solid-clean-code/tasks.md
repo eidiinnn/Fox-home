@@ -6,9 +6,9 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 
 ## Fase 1: proteger (PR 1)
 
-- [ ] **T01:** Instalar as dependências atuais e validar o ponto de partida. Verificar: `npm run build` passa sem alterações; guardar esse build fora do repositório e anotar abaixo o tamanho do JavaScript com gzip.
-- [ ] **T02 (RF-01 a RF-08):** Escrever testes de comportamento contra o JavaScript atual, usando o aplicativo por fora. Verificar: `npm test` passa.
-- [ ] **T03 (RF-06):** Capturar as telas de referência do build da T01, com dados e hora fixos, nas larguras do plano. Verificar: repetir a captura dá o mesmo resultado.
+- [x] **T01:** Instalar as dependências atuais e validar o ponto de partida. Verificar: `npm run build` passa sem alterações; guardar esse build fora do repositório e anotar abaixo o tamanho do JavaScript com gzip.
+- [x] **T02 (RF-01 a RF-08):** Escrever testes de comportamento contra o JavaScript atual, usando o aplicativo por fora. Verificar: `npm test` passa.
+- [x] **T03 (RF-06):** Capturar as telas de referência do build da T01, com dados e hora fixos, nas larguras do plano. Verificar: repetir a captura dá o mesmo resultado.
 
 ## Fase 2: atualizar (PR 2)
 
@@ -46,9 +46,19 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 - [ ] **T26 (RF-01):** Comparar com o build da T01 no Chrome, usando os mesmos dados. Verificar: CA-07 e CA-08.
 - [ ] **T27:** Atualizar `CLAUDE.md` e `README.md` com as ferramentas, os comandos e a estrutura; mudar a spec para `Implementada`.
 
+## Referência da versão 0.1.18
+
+Fica fora do repositório, em `Documents/fox-home-referencia/`:
+
+- `build-0.1.18/`: build original.
+- `capturas-0.1.18/`: 53 capturas de tela.
+- `verificar.mjs`: abre um build no Edge, confere RF-06 (valores zero) e RF-07 (envio e recorte), que o jsdom não consegue testar, e compara as capturas. Uso: `node verificar.mjs <build> <saída> capturas-0.1.18`.
+
+O recorte é salvo na resolução da imagem, com a proporção de 300x350, e não em 300x350 pixels.
+
 ## Tamanho do JavaScript (gzip)
 
-- Original: a preencher na T01.
+- Original: 269.734 bytes (963.295 sem compressão), medido com `gzip -9`.
 - Final: a preencher na T25.
 
 ## Revisão final (CA-05)
