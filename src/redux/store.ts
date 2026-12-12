@@ -1,16 +1,18 @@
 import { createStore } from "redux";
-import initialState from "./initialState";
+import initialState, { readSavedSettings } from "./initialState";
 import {
   saveOnDatabase,
   getDataFromDatabase,
 } from "../indexDB/indexDbFunctions";
+import type { SettingsAction, SettingsState } from "./types";
 
-const settingReducer = (state = initialState(), action) => {
+const settingReducer = (
+  state: SettingsState = initialState(),
+  action: SettingsAction
+): SettingsState => {
   switch (action.type) {
     case "SET_STATE_ITEM": {
-      const newState = { ...state };
-      newState[action.item] = action.value;
-      return newState;
+      return { ...state, [action.item]: action.value };
     }
 
     case "SAVE_SETTINGS": {
@@ -22,13 +24,7 @@ const settingReducer = (state = initialState(), action) => {
       localStorage.setItem("settings", JSON.stringify(stateToLocalStorage));
 
       let ImageDocument = null;
-      if (
-        state.imagesFromDB &&
-        state.imagesFromDB &&
-        state.imagesFromDB.blob &&
-        state.imagesFromDB.blob.image &&
-        state.imagesFromDB.blob.cropImage
-      ) {
+      if (state.imagesFromDB?.blob) {
         ImageDocument = {
           full: state.imagesFromDB.blob.image,
           crop: state.imagesFromDB.blob.cropImage,
@@ -40,7 +36,7 @@ const settingReducer = (state = initialState(), action) => {
     }
 
     case "DISCARD_SETTINGS": {
-      const newState = JSON.parse(localStorage.getItem("settings"));
+      const newState = readSavedSettings() ?? state;
       getDataFromDatabase();
       return newState;
     }

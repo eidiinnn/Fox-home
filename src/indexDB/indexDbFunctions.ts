@@ -1,8 +1,19 @@
-import Dexie from "dexie";
+import Dexie, { type Table } from "dexie";
 import store from "../redux/store";
+import type { CustomIcon } from "../redux/types";
 
-const db = new Dexie("fox-home");
-const databaseImageDB = new Dexie('imageDB');
+interface StoredImage {
+  primaryKey: string;
+  image: Blob;
+  cropImage: Blob;
+}
+
+const db = new Dexie("fox-home") as Dexie & {
+  icons: Table<CustomIcon, string>;
+};
+const databaseImageDB = new Dexie("imageDB") as Dexie & {
+  itens: Table<StoredImage, string>;
+};
 
 databaseImageDB.version(2).stores({
   itens: "primaryKey, image, cropImage",
@@ -13,8 +24,11 @@ db.version(2).stores({
   icons: "domain, icon",
 });
 
-export async function saveOnDatabase(image, icon) {
-  if (image && image.full && image.crop) {
+export async function saveOnDatabase(
+  image: { full: Blob; crop: Blob } | null,
+  icon: CustomIcon[] | null | undefined
+) {
+  if (image) {
     await databaseImageDB.itens.put({
       primaryKey: "using",
       image: image.full,
@@ -26,7 +40,7 @@ export async function saveOnDatabase(image, icon) {
     icon.map(async (item) => {
       if (item && item.domain && item.icon) {
         if(item.icon === "noIcon") return await db.icons.delete(item.domain);
-        else await db.icons.put(item, [item.domain]);
+        else await db.icons.put(item);
       }
     });
   }

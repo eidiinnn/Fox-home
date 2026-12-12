@@ -1,7 +1,12 @@
-import { getDataFromDatabase} from "../indexDB/indexDbFunctions";
+import { getDataFromDatabase } from "../indexDB/indexDbFunctions";
+import type { SettingsState } from "./types";
 
-export default function initialState() {
-  const defaultObject = {
+export function readSavedSettings(): SettingsState | null {
+  return JSON.parse(localStorage.getItem("settings") ?? "null");
+}
+
+export default function initialState(): SettingsState {
+  const defaultObject: SettingsState = {
     bookmarkLinks: [
       "https://discord.com/channels/@me",
       "https://github.com/",
@@ -20,9 +25,9 @@ export default function initialState() {
     imagesFromDB: null,
     timezone: "",
   };
-  const localStorageObject = JSON.parse(localStorage.getItem("settings"));
+  const localStorageObject = readSavedSettings();
 
-  getDataFromDatabase();  
+  getDataFromDatabase();
   if (!localStorageObject) {
     localStorage.setItem("settings", JSON.stringify(defaultObject));
     return defaultObject;
