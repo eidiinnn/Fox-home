@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 
 import { Provider } from "react-redux";
 import store from "./redux/store";
@@ -11,7 +11,7 @@ import GetImage from "./image/getImage";
 import styles from "./index.module.css";
 import "./style/global.css";
 
-ReactDOM.render(
+createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>
       <GetImage type="background" />
@@ -20,6 +20,5 @@ ReactDOM.render(
         <CentralContainer />
       </div>
     </Provider>
-  </React.StrictMode>,
-  document.getElementById("root")
+  </React.StrictMode>
 );

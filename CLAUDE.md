@@ -1,6 +1,6 @@
 # Fox Home
 
-Página de nova aba para navegadores (extensão Chrome, Manifest V3), feita em React 17 + Vite.
+Página de nova aba para navegadores (extensão Chrome, Manifest V3), feita em React 19 + Vite.
 
 ## Spec-driven development
 

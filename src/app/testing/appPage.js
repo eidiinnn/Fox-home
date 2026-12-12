@@ -1,19 +1,30 @@
 // The only place that knows how the app is loaded and where things are on the
 // page. A refactor may change this file, but never the expectations in the tests.
 import { act, fireEvent, within, waitFor } from "@testing-library/react";
-import ReactDOM from "react-dom";
 import { vi } from "vitest";
+
+let root;
+vi.doMock("react-dom/client", async (importOriginal) => {
+  const client = await importOriginal();
+  return {
+    ...client,
+    createRoot: (element) => (root = client.createRoot(element)),
+  };
+});
 
 // Every load gets a fresh copy of the app modules, like a new tab.
 export async function loadApp() {
-  const previousRoot = document.getElementById("root");
-  if (previousRoot) ReactDOM.unmountComponentAtNode(previousRoot);
+  if (root) act(() => root.unmount());
   document.body.innerHTML = '<div id="root"></div>';
   vi.resetModules();
   await act(async () => {
     await import("../../index");
   });
 }
+
+// Nothing on the page tells when IndexedDB has finished loading and had no data.
+export const waitForDatabase = () =>
+  act(() => new Promise((resolve) => setTimeout(resolve, 100)));
 
 // Freezes only the date; timers keep running.
 export const freezeTime = (date) => vi.setSystemTime(date);

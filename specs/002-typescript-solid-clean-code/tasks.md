@@ -16,7 +16,7 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 - [x] **T05 (RNF-18):** Trocar `react-scripts` por Vite e Vitest, ainda com React 17 e com pacotes de teste compatíveis com ele. Verificar: os testes da T02 passam com as mesmas expectativas e `build/` carrega como extensão.
 - [x] **T06 (RF-04, RF-05):** Substituir `react-live-clock` e `react-file-base64` por código próprio. Verificar: 12 e 24 horas, meia-noite, meio-dia e os 592 fusos no Chrome.
 - [x] **T07 (RNF-20, RF-06):** Trocar styled-components por CSS Modules, uma tela por commit: global e tela inicial, depois configurações. Verificar: CA-12.
-- [ ] **T08 (RNF-14):** Atualizar React, React Redux, Redux, MUI, Emotion e Testing Library.
+- [x] **T08 (RNF-14):** Atualizar React, React Redux, Redux, MUI, Emotion e Testing Library.
 - [ ] **T09 (RNF-14, RF-01):** Atualizar o Dexie. Verificar: dados gravados pelo build da T01 carregam na mesma origem.
 - [ ] **T10 (RNF-14, RF-07):** Atualizar os módulos restantes. Verificar: envio e recorte de imagem no Chrome; CA-09, exceto pelo `redux`, que sai na T18.
 

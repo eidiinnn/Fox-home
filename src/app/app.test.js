@@ -212,6 +212,7 @@ describe("bookmarks (RF-05)", () => {
 
   test("stores a custom icon only when saving", async () => {
     await app.loadApp();
+    await app.waitForDatabase();
     app.openIconPopover(1);
     app.chooseIconFile(pngFile());
 
