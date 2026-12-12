@@ -15,7 +15,7 @@ export function App({ service }: AppProps) {
       <div className={styles.page}>
         <SettingsMenu
           onSelectBackground={service.selectBackground}
-          onSave={() => service.save().catch(console.error)}
+          onSave={service.save}
           onDiscard={() => service.discard().catch(console.error)}
         />
         <HomePanel />

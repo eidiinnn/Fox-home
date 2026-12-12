@@ -85,3 +85,13 @@ O recorte é salvo na resolução da imagem, com a proporção de 300x350, e nã
 | RNF-13 | Uma única interface, `SettingsStorage`, que resolve o ciclo de importação e permite testar sem navegador |
 
 **Pendente (CA-04, RNF-11):** `src/app/app.test.ts` tem 275 linhas, acima do limite de 200. Por isso `max-lines` ainda é aviso, e não erro. Todos os outros arquivos respeitam o limite. Falta dividir o arquivo por assunto, sem mudar expectativas, ou isentar os testes do limite.
+
+### Correções após revisão independente
+
+Uma revisão da fase 4 encontrou três regressões, corrigidas com testes:
+
+- **Salvar:** imagem e ícones são gravados de forma independente, e descartar espera a gravação em andamento. Se a gravação falhar, o menu reabre com as alterações e mostra um aviso.
+- **Fuso desconhecido:** o relógio usa o fuso do navegador, em vez de derrubar a página.
+- **Redesenho:** mover um controle não redesenha mais o relógio e os favoritos.
+
+A mesma revisão quebrou o código de 7 formas que os testes não percebiam. `src/app/appearance.test.ts` e `src/app/HomePanel.test.tsx` agora detectam todas.

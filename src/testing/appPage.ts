@@ -63,6 +63,9 @@ export const menu = () => regions().menu;
 export const home = () => regions().home;
 export const preview = () => regions().preview;
 
+export const pageBackground = () =>
+  find(document.body, "#root > :first-child");
+
 export const clockText = (area = home()) => find(area, "time").textContent;
 export const centralImage = (area = home()) =>
   find(area, "img").getAttribute("src");
@@ -97,6 +100,12 @@ export const timezoneSelect = () =>
   options().getByRole<HTMLSelectElement>("combobox", { hidden: true });
 export const slider = inputUnder;
 export const colorInput = inputUnder;
+
+export const chooseBackgroundFile = (file: File) =>
+  fireEvent.change(find(regions().options, 'input[type="file"]'), {
+    target: { files: [file] },
+  });
+export const crop = async () => click(await options().findByText("Crop"));
 
 export const bookmarkInputs = () => [
   ...regions().options.querySelectorAll<HTMLInputElement>('input[type="url"]'),

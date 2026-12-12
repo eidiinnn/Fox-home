@@ -10,7 +10,16 @@ function withOpacity(color: string, opacity: RangeValue) {
   return opacity ? colord(color).alpha(Number(opacity)).toRgbString() : color;
 }
 
-export function getPanelStyle(preferences: Preferences): CSSProperties {
+type PanelPreferences = Pick<
+  Preferences,
+  | "textIconColor"
+  | "backgroundColor"
+  | "backgroundColorOpacity"
+  | "backdropFilterBlur"
+  | "borderRadius"
+>;
+
+export function getPanelStyle(preferences: PanelPreferences): CSSProperties {
   return {
     color: preferences.textIconColor || DEFAULT_TEXT_COLOR,
     backgroundColor: withOpacity(

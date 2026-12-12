@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useMedia, usePreference } from "../../settings/hooks";
 import { classNames } from "../../shared/classNames";
 import { chooseIcon, type BookmarkIcon } from "./bookmarkIcon";
@@ -23,7 +24,8 @@ function Icon({ icon }: { icon: BookmarkIcon }) {
   }
 }
 
-export function BookmarkList() {
+// memo: the panel renders again on each move of a slider.
+export const BookmarkList = memo(function BookmarkList() {
   const links = usePreference("bookmarkLinks");
   const color = usePreference("textIconColor");
   const customIcons = useMedia("customIcons");
@@ -47,4 +49,4 @@ export function BookmarkList() {
       })}
     </div>
   );
-}
+});

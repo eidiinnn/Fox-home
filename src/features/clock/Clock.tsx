@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { usePreference } from "../../settings/hooks";
 import { classNames } from "../../shared/classNames";
 import styles from "./Clock.module.css";
@@ -6,7 +6,8 @@ import { formatTime } from "./formatTime";
 
 const TICK_MS = 1000;
 
-export function Clock() {
+// memo: the panel renders again on each move of a slider.
+export const Clock = memo(function Clock() {
   const twelveHours = usePreference("AmPmTimerFormat");
   const timezone = usePreference("timezone");
   const [now, setNow] = useState(() => new Date());
@@ -21,4 +22,4 @@ export function Clock() {
       <time>{formatTime(now, { twelveHours, timezone })}</time>
     </div>
   );
-}
+});

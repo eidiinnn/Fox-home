@@ -15,6 +15,14 @@ test.each([
   expect(formatTime(at(time), { twelveHours: true, timezone })).toBe(half);
 });
 
+test("uses the timezone of the browser for an unknown one", () => {
+  const twelveHours = false;
+
+  expect(formatTime(at("12:00"), { twelveHours, timezone: "Not/AZone" })).toBe(
+    formatTime(at("12:00"), { twelveHours, timezone: "" })
+  );
+});
+
 test("supports every timezone of the list", () => {
   const times = TIMEZONES.map((timezone) =>
     formatTime(at("12:00"), { twelveHours: false, timezone })

@@ -114,3 +114,9 @@ export function writeBackground(image: Blob, cropImage: Blob) {
     store.put({ primaryKey: "using", image, cropImage })
   );
 }
+
+export function readBackground() {
+  return withTable("imageDB", "itens", "readonly", (store) =>
+    store.get("using")
+  );
+}

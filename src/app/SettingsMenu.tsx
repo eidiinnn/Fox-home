@@ -16,7 +16,7 @@ import { SupportLink } from "./SupportLink";
 
 interface SettingsMenuProps {
   onSelectBackground: (files: BackgroundFiles) => void;
-  onSave: () => void;
+  onSave: () => Promise<void>;
   onDiscard: () => void;
 }
 
@@ -25,9 +25,15 @@ export function SettingsMenu(props: SettingsMenuProps) {
   const iconColor = usePreference("textIconColor");
   const [isOpen, setIsOpen] = useState(false);
 
-  function save() {
-    onSave();
+  async function save() {
     setIsOpen(false);
+    try {
+      await onSave();
+    } catch (error) {
+      console.error(error);
+      setIsOpen(true);
+      alert("Your settings could not be saved. Please try again.");
+    }
   }
 
   function discard() {
