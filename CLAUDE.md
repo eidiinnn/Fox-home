@@ -18,3 +18,4 @@ Este repositório segue o fluxo descrito em `specs/README.md`. Antes de mexer no
 - `npm run build`: gera `build/`, que também é o conteúdo da extensão
 - `npm test`: testes (Vitest); `npm test -- run` roda uma vez e sai
 - `npm run typecheck`: checagem de tipos
+- `npm run lint`: ESLint, incluindo as regras de quem pode importar quem

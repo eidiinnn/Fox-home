@@ -30,7 +30,7 @@ Marque uma tarefa somente depois de verificá-la. A partir da T03, toda tarefa t
 
 ## Fase 4: reestruturar (PR 4)
 
-- [ ] **T16 (RNF-04, RNF-11):** Configurar o ESLint e o script `lint` com as regras do plano. As que o código ainda viola entram como aviso.
+- [x] **T16 (RNF-04, RNF-11):** Configurar o ESLint e o script `lint` com as regras do plano. As que o código ainda viola entram como aviso.
 - [ ] **T17 (RNF-08, RF-01):** Criar a interface `SettingsStorage` e `storage/`. Verificar: testes leem e gravam o formato exato da 0.1.18.
 - [ ] **T18 (RNF-03, RNF-05, RNF-19, RF-03, RF-08):** Criar os slices, o `settingsService` e o store com Redux Toolkit; conectar tudo em `index.tsx`; remover `redux` das dependências diretas. Verificar: CA-02; slices e serviço testados com persistência falsa; nenhum aviso de serialização ou de alteração do estado.
 - [ ] **T19 (RNF-10, RNF-21):** Criar `shared/` com os controles comuns e as cores base.
