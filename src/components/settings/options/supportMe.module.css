@@ -1,0 +1,18 @@
+.link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.62rem;
+
+  font-size: 0.77rem;
+  color: var(--accent-color) !important;
+  text-align: center;
+  font-weight: 700;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  margin-left: 0.18rem;
+  font-size: 1rem;
+}

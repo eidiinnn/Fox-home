@@ -1,6 +1,6 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { ModalItem, ModalTitles, DefaultRange } from "../../../style/settings";
+import controls from "./controls.module.css";
 
 export default function BorderRadius() {
   const dispatch = useDispatch();
@@ -48,9 +48,9 @@ export default function BorderRadius() {
     <>
       {options.map((option) => {
         return (
-          <ModalItem key={option.title} row noTopMargin noBottomMargin>
-            <ModalTitles small>{option.title}</ModalTitles>
-            <DefaultRange
+          <div className={`${controls.item} ${controls.row} ${controls.noMargin}`} key={option.title}>
+            <h1 className={`${controls.title} ${controls.smallTitle}`}>{option.title}</h1>
+            <input className={controls.range}
               type="range"
               step={option.step}
               min={option.min}
@@ -58,7 +58,7 @@ export default function BorderRadius() {
               value={option.state}
               onChange={(e) => setBorderRadius(e.target.value, option.setState)}
             />
-          </ModalItem>
+          </div>
         );
       })}
     </>

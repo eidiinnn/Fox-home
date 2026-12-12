@@ -6,16 +6,8 @@ import Popover from '@mui/material/Popover';
 import Button from '@mui/material/Button';
 
 import { IoIosCloseCircle } from "react-icons/io";
-import {
-  ModalItem,
-  ModalTitles,
-  BookmarkInputs,
-  BookmarkInputsContainer,
-  BookmarkInputRemove,
-  DefaultButton,
-  CustomIconPopoverContainer,
-  CustomIconPopoverTitles,
-} from "../../../style/settings";
+import controls from "./controls.module.css";
+import styles from "./bookmark.module.css";
 
 export default function Bookmark() {
   const dispatch = useDispatch();
@@ -62,7 +54,7 @@ export default function Bookmark() {
 
   function addNewInput() {
     if (bookmark.length >= 6) return null;
-    return <DefaultButton onClick={addNewInputOnClick}>Add</DefaultButton>;
+    return <button className={controls.button} onClick={addNewInputOnClick}>Add</button>;
   }
 
   function addNewInputOnClick() {
@@ -128,12 +120,12 @@ export default function Bookmark() {
   const open = Boolean(anchorEl);
 
   return (
-    <ModalItem>
-      <ModalTitles>Bookmark</ModalTitles>
+    <div className={controls.item}>
+      <h1 className={controls.title}>Bookmark</h1>
       {bookmark.map((url, index) => {
         return (
-          <BookmarkInputsContainer key={index}>
-            <BookmarkInputs
+          <div className={styles.row} key={index}>
+            <input className={styles.url}
               type='url'
               value={url}
               onChange={(event) => inputOnChange(event, index)}
@@ -158,10 +150,10 @@ export default function Bookmark() {
             >
               Custom Icon
             </Button>
-            <BookmarkInputRemove onClick={() => inputRemove(index)}>
+            <div className={styles.remove} onClick={() => inputRemove(index)}>
               <IoIosCloseCircle />
-            </BookmarkInputRemove>
-          </BookmarkInputsContainer>
+            </div>
+          </div>
         );
       })}
       {addNewInput()}
@@ -180,17 +172,21 @@ export default function Bookmark() {
           horizontal: 'right',
         }}
       >
-        <CustomIconPopoverContainer>
-          <CustomIconPopoverTitles>Custom icon</CustomIconPopoverTitles>
-          <BookmarkInputsContainer customIconContainer>
-            <input type='file' onChange={addCustomIconToAUrl} />
-            <BookmarkInputRemove onClick={iconRemove}>
+        <div className={styles.popover}>
+          <h1 className={styles.popoverTitle}>Custom icon</h1>
+          <div className={`${styles.row} ${styles.popoverRow}`}>
+            <input
+              className={controls.fileInput}
+              type='file'
+              onChange={addCustomIconToAUrl}
+            />
+            <div className={styles.remove} onClick={iconRemove}>
               Remove the custom icon
               <IoIosCloseCircle />
-            </BookmarkInputRemove>
-          </BookmarkInputsContainer>
-        </CustomIconPopoverContainer>
+            </div>
+          </div>
+        </div>
       </Popover>
-    </ModalItem>
+    </div>
   );
 }

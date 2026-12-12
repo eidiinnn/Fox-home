@@ -3,14 +3,8 @@ import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 
-import {
-  ModalItem,
-  ModalTitles,
-  TwoConfigContainer,
-  TwoConfigItem,
-  TwoConfigItemTitle,
-  HexInputContainer,
-} from "../../../style/settings";
+import controls from "./controls.module.css";
+import styles from "./colors.module.css";
 
 export default function Colors() {
   const dispatch = useDispatch();
@@ -26,41 +20,41 @@ export default function Colors() {
   }
 
   return (
-    <ModalItem>
-      <ModalTitles>Color</ModalTitles>
-      <TwoConfigContainer>
-        <TwoConfigItem>
-          <TwoConfigItemTitle>Background</TwoConfigItemTitle>
+    <div className={controls.item}>
+      <h1 className={controls.title}>Color</h1>
+      <div className={styles.columns}>
+        <div className={styles.column}>
+          <div className={styles.columnTitle}>Background</div>
           <HexColorPicker
             color={backgroundColor}
             onChange={(color) => setColor(color, "backgroundColor")}
           />
 
-          <HexInputContainer>
+          <div className={styles.hexInput}>
             <HexColorInput
               color={backgroundColor}
               onChange={(color) => setColor(color, "backgroundColor")}
             />
-          </HexInputContainer>
-        </TwoConfigItem>
+          </div>
+        </div>
 
-        <TwoConfigItem>
-          <TwoConfigItemTitle>Icons and Clock</TwoConfigItemTitle>
+        <div className={styles.column}>
+          <div className={styles.columnTitle}>Icons and Clock</div>
           <HexColorPicker
             placeholder="Hex Color"
             color={textIconColor}
             onChange={(color) => setColor(color, "textIconColor")}
           />
 
-          <HexInputContainer>
+          <div className={styles.hexInput}>
             <HexColorInput
               placeholder="Hex Color"
               color={textIconColor}
               onChange={(color) => setColor(color, "textIconColor")}
             />
-          </HexInputContainer>
-        </TwoConfigItem>
-      </TwoConfigContainer>
-    </ModalItem>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

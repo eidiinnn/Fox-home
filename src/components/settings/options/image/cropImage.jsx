@@ -2,12 +2,8 @@ import React, { useState } from "react";
 import AvatarEditor from "react-avatar-editor";
 
 import { IoMdAdd, IoMdRemove } from "react-icons/io";
-import {
-  CropImageContainer,
-  DefaultButton,
-  CropImageRangeContainer,
-  DefaultRange,
-} from "../../../../style/settings";
+import controls from "../controls.module.css";
+import styles from "./cropImage.module.css";
 
 export default function CropImage(props) {
   const image = props.imageToCrop;
@@ -25,7 +21,7 @@ export default function CropImage(props) {
   }
 
   return (
-    <CropImageContainer>
+    <div className={styles.container}>
       <AvatarEditor
         image={image}
         width={300}
@@ -39,9 +35,9 @@ export default function CropImage(props) {
         ref={setImageEvent}
       />
 
-      <CropImageRangeContainer>
+      <div className={styles.zoom}>
         <IoMdRemove />
-        <DefaultRange
+        <input className={controls.range}
           type="range"
           min="1"
           max="3"
@@ -50,8 +46,8 @@ export default function CropImage(props) {
           onChange={(e) => setScale(e.target.value)}
         />
         <IoMdAdd />
-      </CropImageRangeContainer>
-      <DefaultButton onClick={onClickButton}>Crop</DefaultButton>
-    </CropImageContainer>
+      </div>
+      <button className={controls.button} onClick={onClickButton}>Crop</button>
+    </div>
   );
 }

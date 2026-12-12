@@ -1,0 +1,53 @@
+:root {
+  --control-color: #464649;
+  --accent-color: #a87062;
+  --muted-text-color: #bcbcbd;
+  --title-color: #ffffff;
+  --recess-color: #0c0c10;
+  --panel-color: #151519;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  overflow: hidden;
+}
+
+a:link,
+a:visited,
+a:hover,
+a:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+@font-face {
+  font-family: "robotoCondensed";
+  src: url("../fonts/RobotoCondensed-Bold.ttf");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "roboto";
+  src: url("../fonts/Roboto-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "sora";
+  src: url("../fonts/Sora-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "sora";
+  src: url("../fonts/Sora-Medium.ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "sora";
+  src: url("../fonts/Sora-Bold.ttf");
+  font-weight: 700;
+}

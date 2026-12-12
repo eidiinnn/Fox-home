@@ -1,0 +1,19 @@
+.clock {
+  font-family: "robotoCondensed";
+  font-size: 8rem;
+  font-weight: 700;
+  text-align: center;
+  padding-top: 2.3rem;
+
+  @media screen and (max-width: 900px) {
+    font-size: 15vw;
+  }
+}
+
+.twelveHours {
+  font-size: 6rem;
+
+  @media screen and (max-width: 900px) {
+    font-size: 10.9vw;
+  }
+}

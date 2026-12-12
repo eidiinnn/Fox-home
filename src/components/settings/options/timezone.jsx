@@ -1,11 +1,8 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 
-import {
-  ModalItem,
-  ModalTitles,
-  TimezoneSelect,
-} from "../../../style/settings";
+import controls from "./controls.module.css";
+import styles from "./timezone.module.css";
 
 export default function Timezone() {
   const timezone = useSelector((state) => state.timezone);
@@ -16,10 +13,10 @@ export default function Timezone() {
   }
 
   return (
-    <ModalItem>
-      <ModalTitles>Timezone</ModalTitles>
+    <div className={controls.item}>
+      <h1 className={controls.title}>Timezone</h1>
       <div>
-        <TimezoneSelect
+        <select className={styles.select}
           value={timezone}
           onChange={(event) => setTimezoneValue(event.target.value)}
         >
@@ -665,8 +662,8 @@ export default function Timezone() {
           <option value="Universal">Universal</option>
           <option value="W-SU">W-SU</option>
           <option value="WET">WET</option>
-        </TimezoneSelect>
+        </select>
       </div>
-    </ModalItem>
+    </div>
   );
 }

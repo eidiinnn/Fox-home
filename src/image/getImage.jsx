@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { CentralContainerImage, BackgroundImage } from "../style/image";
+import styles from "./getImage.module.css";
 import defaultImage from "./defaultImage.jpg";
 
 export default function GetImage(props) {
@@ -28,14 +28,14 @@ export default function GetImage(props) {
     switch (type) {
       case "centralDivImage":
         return (
-          <CentralContainerImage
+          <img className={styles.centralImage}
             src={image.CentralContainerImage}
-            borderRadius={borderRadius}
+            style={{ "--radius": `${borderRadius}px` }}
           />
         );
       case "background":
         return (
-          <BackgroundImage blurLevel={blurLevel} image={image.background} />
+          <div className={styles.background} style={{ backgroundImage: `url("${image.background}")`, "--background-blur": `${blurLevel}px` }} />
         );
       default:
         return null;

@@ -1,0 +1,108 @@
+.openIcon {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  margin-top: 1.25rem;
+  margin-left: 1.25rem;
+
+  color: var(--icon-color, var(--muted-text-color));
+  font-size: 1.35rem;
+
+  transition: 500ms;
+
+  &:hover {
+    color: var(--accent-color);
+  }
+}
+
+.overlay {
+  display: none;
+  flex-direction: row;
+  background-color: #1010106b;
+  backdrop-filter: blur(15px);
+  justify-content: center;
+  align-items: center;
+  padding: 10rem;
+
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  z-index: 3;
+
+  @media screen and (max-width: 1144px) {
+    flex-direction: column-reverse;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+}
+
+.open {
+  display: flex;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 1fr 55px;
+  overflow: scroll;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  font-family: "sora";
+  background-color: var(--panel-color);
+  color: white;
+
+  width: 544px;
+  max-height: 92%;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+
+  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--recess-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--accent-color);
+    border-radius: 0;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+
+  box-sizing: border-box;
+  padding: 1.25rem;
+  border-top: 2px solid var(--recess-color);
+}
+
+.closeIcon {
+  font-size: 1.5rem;
+  color: var(--control-color);
+  display: flex;
+  align-items: center;
+
+  transition: 500ms;
+
+  &:hover {
+    color: var(--accent-color);
+  }
+}

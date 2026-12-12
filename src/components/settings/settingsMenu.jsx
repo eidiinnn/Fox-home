@@ -14,20 +14,11 @@ import Preview from "./preview";
 
 import { IoIosCloseCircle, IoMdCog } from "react-icons/io";
 
-import {
-  ModalDisplay,
-  ModalContainer,
-  ModalItem,
-  OpenSettingsModalIcon,
-  CloseIcon,
-  DefaultButton,
-  OptionsContainer,
-  SaveDiscardContainer,
-} from "../../style/settings";
+import controls from "./options/controls.module.css";
+import styles from "./settingsMenu.module.css";
 
 export default function SettingsMenu() {
   const dispatch = useDispatch();
-  const borderRadius = useSelector((state) => state.borderRadius);
   const textIconColor = useSelector((state) => state.textIconColor);
 
   function buttonSave() {
@@ -46,35 +37,35 @@ export default function SettingsMenu() {
 
   return (
     <>
-      <ModalDisplay show={modalShow}>
-        <ModalContainer borderRadius={borderRadius}>
-          <OptionsContainer>
+      <div className={`${styles.overlay} ${modalShow ? styles.open : ""}`}>
+        <div className={styles.panel}>
+          <div className={styles.options}>
             <BackgroundImage />
             <Timezone />
             <RangeOptions />
             <Colors />
             <AmPmFormat />
             <Bookmark />
-          </OptionsContainer>
+          </div>
 
-          <SaveDiscardContainer>
-            <ModalItem row noBottomMargin noTopMargin>
-              <DefaultButton value="Save" onClick={buttonSave}>
+          <div className={styles.footer}>
+            <div className={`${controls.item} ${controls.row} ${controls.noMargin}`}>
+              <button className={controls.button} value="Save" onClick={buttonSave}>
                 Save
-              </DefaultButton>
+              </button>
               <SupportMe />
-            </ModalItem>
-            <CloseIcon>
+            </div>
+            <div className={styles.closeIcon}>
               <IoIosCloseCircle onClick={buttonNotSave} />
-            </CloseIcon>
-          </SaveDiscardContainer>
-        </ModalContainer>
+            </div>
+          </div>
+        </div>
         <Preview />
-      </ModalDisplay>
+      </div>
 
-      <OpenSettingsModalIcon color={textIconColor}>
+      <div className={styles.openIcon} style={{ "--icon-color": textIconColor || undefined }}>
         <IoMdCog onClick={modalAction} />
-      </OpenSettingsModalIcon>
+      </div>
     </>
   );
 }

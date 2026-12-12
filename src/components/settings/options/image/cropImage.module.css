@@ -1,0 +1,19 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+.zoom {
+  width: 400px;
+  display: flex;
+  flex-direction: row;
+  font-size: 1.7rem;
+  color: var(--title-color);
+  margin-top: 0.4rem;
+  margin-bottom: 0.25rem;
+
+  justify-content: right;
+  align-items: center;
+}

@@ -8,17 +8,17 @@ import SettingsMenu from "./components/settings/settingsMenu";
 
 import GetImage from "./image/getImage";
 
-import { GlobalStyle, FullWideContainer } from "./style/global";
+import styles from "./index.module.css";
+import "./style/global.css";
 
 ReactDOM.render(
   <React.StrictMode>
     <Provider store={store}>
-      <GlobalStyle />
       <GetImage type="background" />
-      <FullWideContainer>
+      <div className={styles.page}>
         <SettingsMenu />
         <CentralContainer />
-      </FullWideContainer>
+      </div>
     </Provider>
   </React.StrictMode>,
   document.getElementById("root")

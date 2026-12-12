@@ -5,10 +5,7 @@ import GetImage from "../../image/getImage";
 import { useSelector } from "react-redux";
 import { colord } from "colord";
 
-import {
-  MainContainer,
-  ClockAndBookmarkContainer,
-} from "../../style/centralContainer.js";
+import styles from "./centralContainer.module.css";
 
 export default function CentralContainer() {
   const backgroundColor = useSelector((state) => state.backgroundColor);
@@ -20,7 +17,7 @@ export default function CentralContainer() {
   const textIconColor = useSelector((state) => state.textIconColor);
   const backdropFilterBlur = useSelector((state) => state.backdropFilterBlur);
 
-  function getRgbaOrHex(color) {
+  function getRgbaOrHex() {
     return !backgroundColorOpacity
       ? backgroundColor
       : colord(backgroundColor)
@@ -29,17 +26,19 @@ export default function CentralContainer() {
   }
 
   return (
-    <MainContainer
-      backgroundColor={getRgbaOrHex}
-      borderRadius={borderRadius}
-      textIconColor={textIconColor}
-      backdropFilterBlur={backdropFilterBlur}
+    <div className={styles.container}
+      style={{
+        color: textIconColor || "white",
+        backgroundColor: getRgbaOrHex(),
+        "--container-blur": `${backdropFilterBlur || 10}px`,
+        "--radius": `${borderRadius}px`,
+      }}
     >
       <GetImage type="centralDivImage" />
-      <ClockAndBookmarkContainer>
+      <div className={styles.clockAndBookmarks}>
         <ClockComponent />
         <BookmarkList />
-      </ClockAndBookmarkContainer>
-    </MainContainer>
+      </div>
+    </div>
   );
 }

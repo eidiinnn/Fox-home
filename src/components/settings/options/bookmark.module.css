@@ -1,0 +1,62 @@
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.31rem;
+}
+
+.popoverRow {
+  border-radius: 0;
+  color: var(--muted-text-color);
+  padding: 10px;
+  margin-bottom: 0;
+}
+
+.url {
+  width: 100%;
+  height: 20px;
+  border: 0;
+  border-radius: 2px;
+  font-family: "roboto";
+  font-weight: 400;
+
+  background-color: var(--control-color);
+  color: var(--muted-text-color);
+}
+
+.remove {
+  font-size: 0.85em;
+  color: var(--control-color);
+
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  transition: 500ms;
+
+  &:hover {
+    color: var(--accent-color);
+  }
+
+  & > svg {
+    margin-left: 0.1rem;
+    font-size: 1.3rem;
+  }
+}
+
+.popover {
+  width: 100%;
+  height: 100%;
+
+  background-color: var(--panel-color);
+}
+
+.popoverTitle {
+  font-family: "roboto";
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--title-color);
+  margin: 0;
+  padding: 10px 13px;
+}

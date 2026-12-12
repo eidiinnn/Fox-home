@@ -16,8 +16,7 @@
     "react-icons": "^4.3.1",
     "react-image-file-resizer": "^0.4.7",
     "react-redux": "^7.2.6",
-    "redux": "^4.1.2",
-    "styled-components": "^5.3.3"
+    "redux": "^4.1.2"
   },
   "scripts": {
     "start": "vite",

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import CropImage from "./cropImage";
 import Resizer from "react-image-file-resizer";
 import { useDispatch } from "react-redux";
-import { ModalItem, ModalTitles, Upload } from "../../../../style/settings";
+import controls from "../controls.module.css";
 
 function resizeFile(file) {
   return new Promise((resolve) => {
@@ -54,9 +54,9 @@ export default function BackgroundImage() {
   }
 
   return (
-    <ModalItem>
-      <ModalTitles>Image</ModalTitles>
-      <Upload
+    <div className={controls.item}>
+      <h1 className={controls.title}>Image</h1>
+      <input className={controls.fileInput}
         id="uploadInput"
         type="file"
         accept="image/png, image/jpeg"
@@ -64,6 +64,6 @@ export default function BackgroundImage() {
       />
 
       <CropImage imageToCrop={getimageUrl()} onSave={saveImage} />
-    </ModalItem>
+    </div>
   );
 }

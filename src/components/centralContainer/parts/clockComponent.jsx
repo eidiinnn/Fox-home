@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { formatTime } from "./formatTime";
-import { ClockContainer } from "../../../style/centralContainer";
+import styles from "./clockComponent.module.css";
 
 const TICK_MS = 1000;
 
@@ -17,8 +17,8 @@ export default function ClockComponent() {
   }, []);
 
   return (
-    <ClockContainer AMPM={twelveHours}>
+    <div className={`${styles.clock} ${twelveHours ? styles.twelveHours : ""}`}>
       <time>{formatTime(now, { twelveHours, timezone })}</time>
-    </ClockContainer>
+    </div>
   );
 }

@@ -1,11 +1,7 @@
 import React from "react";
 import { useSelector } from "react-redux";
 import { iconsList } from "./iconsList.js";
-import {
-  BookmarkLinkContainer,
-  BookmarkLink,
-  IconCreated,
-} from "../../../../style/centralContainer";
+import styles from "./BookmarkList.module.css";
 
 const BookmarkList = React.memo(function BookmarkList() {
   const bookmarkLinks = useSelector((state) => state.bookmarkLinks);
@@ -29,25 +25,34 @@ const BookmarkList = React.memo(function BookmarkList() {
     if(customIcons && Array.isArray(customIcons)){
       const existCustomIcon = customIcons.find(v => v.domain === url);
       if(existCustomIcon && existCustomIcon.icon !== "noIcon" && existCustomIcon.domain){
-        return <IconCreated image={existCustomIcon.icon} />
+        return (
+          <div
+            className={`${styles.icon} ${styles.customImage}`}
+            style={{ backgroundImage: `url("${existCustomIcon.icon}")` }}
+          />
+        )
       }
     }
     const Icon = getAListedIcon(url);
     const firstLetter = filterUrl(url).slice(0, 1).toUpperCase();
-    return !Icon ? <IconCreated>{firstLetter}</IconCreated> : <Icon />;
+    return !Icon ? (
+      <div className={`${styles.icon} ${styles.letter}`}>{firstLetter}</div>
+    ) : (
+      <Icon />
+    );
   }
 
   return (
-    <BookmarkLinkContainer>
+    <div className={styles.list}>
       {bookmarkLinks.map((url, index) => {
         if (!filterUrl(url)) return null;
         return (
-          <BookmarkLink key={index} href={url} iconColor={textIconColor}>
+          <a className={styles.link} key={index} href={url} style={{ "--icon-color": textIconColor || "#fff" }}>
             {getAIcon(url)}
-          </BookmarkLink>
+          </a>
         );
       })}
-    </BookmarkLinkContainer>
+    </div>
   );
 });
 

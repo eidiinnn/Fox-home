@@ -1,14 +1,14 @@
 import React from "react";
-import { SupportMeLink, SupportMeIcon } from "../../../style/settings";
+import styles from "./supportMe.module.css";
 import { FaSmile } from "react-icons/fa";
 
 export default function SupportMe() {
   return (
-    <SupportMeLink href="https://www.paypal.com/donate/?business=TBTX6CF5LDFEJ&no_recurring=1&currency_code=USD">
+    <a className={styles.link} href="https://www.paypal.com/donate/?business=TBTX6CF5LDFEJ&no_recurring=1&currency_code=USD">
       Support me
-      <SupportMeIcon>
+      <div className={styles.icon}>
         <FaSmile />
-      </SupportMeIcon>
-    </SupportMeLink>
+      </div>
+    </a>
   );
 }

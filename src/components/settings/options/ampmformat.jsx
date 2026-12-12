@@ -1,12 +1,7 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import {
-  ModalItem,
-  ModalTitles,
-  DefaultSwitchLabel,
-  DefaultSwitchInput,
-  DefaultSwitchSpan,
-} from "../../../style/settings";
+import controls from "./controls.module.css";
+import styles from "./ampmformat.module.css";
 
 export default function AmPmFormat() {
   const dispatch = useDispatch();
@@ -22,17 +17,17 @@ export default function AmPmFormat() {
   }
 
   return (
-    <ModalItem row>
-      <ModalTitles>12-hour clock</ModalTitles>
+    <div className={`${controls.item} ${controls.row}`}>
+      <h1 className={controls.title}>12-hour clock</h1>
 
-      <DefaultSwitchLabel>
-        <DefaultSwitchInput
+      <label className={styles.switch}>
+        <input className={styles.input}
           type="checkbox"
           checked={formatSetting}
           onChange={AmPmSwitchOnChange}
-        ></DefaultSwitchInput>
-        <DefaultSwitchSpan></DefaultSwitchSpan>
-      </DefaultSwitchLabel>
-    </ModalItem>
+        ></input>
+        <span className={styles.track}></span>
+      </label>
+    </div>
   );
 }

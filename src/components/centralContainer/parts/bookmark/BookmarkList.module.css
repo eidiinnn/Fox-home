@@ -1,0 +1,54 @@
+.list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style-type: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.link {
+  font-size: 3.2rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.6rem;
+  transition: 500ms;
+  box-sizing: border-box;
+
+  &:hover {
+    transform: scale(1.3);
+  }
+
+  & > svg,
+  & > div {
+    color: var(--icon-color);
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 50%;
+}
+
+.letter {
+  font-family: "robotoCondensed";
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.5rem;
+  border: solid 5px;
+}
+
+.customImage {
+  background-repeat: no-repeat;
+  background-size: cover;
+}

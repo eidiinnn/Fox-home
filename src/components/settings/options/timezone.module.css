@@ -1,0 +1,31 @@
+.select {
+  font-family: "sora";
+  font-weight: 700;
+  font-size: 0.75rem;
+  background-color: var(--control-color);
+  color: var(--muted-text-color);
+
+  padding: 0.21rem 0.5rem 0.21rem 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+  border: 0;
+
+  transition: 500ms;
+
+  &:hover {
+    background-color: var(--recess-color);
+  }
+
+  &::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--control-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--accent-color);
+    border-radius: 10px;
+  }
+}
