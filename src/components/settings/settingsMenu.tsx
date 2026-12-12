@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useSettings, useSettingsDispatch } from "../../redux/hooks";
+import { usePreference } from "../../settings/hooks";
+import type { SettingsService } from "../../settings/settingsService";
 
 import AmPmFormat from "./options/ampmformat";
 import BackgroundImage from "./options/image/imageUpload";
@@ -16,16 +17,19 @@ import { IoIosCloseCircle, IoMdCog } from "react-icons/io";
 import controls from "./options/controls.module.css";
 import styles from "./settingsMenu.module.css";
 
-export default function SettingsMenu() {
-  const dispatch = useSettingsDispatch();
-  const textIconColor = useSettings((state) => state.textIconColor);
+interface SettingsMenuProps {
+  service: SettingsService;
+}
+
+export default function SettingsMenu({ service }: SettingsMenuProps) {
+  const textIconColor = usePreference("textIconColor");
 
   function buttonSave() {
-    dispatch({ type: "SAVE_SETTINGS" });
+    service.save().catch(console.error);
     modalAction();
   }
   function buttonNotSave() {
-    dispatch({ type: "DISCARD_SETTINGS" });
+    service.discard().catch(console.error);
     modalAction();
   }
 
@@ -39,7 +43,7 @@ export default function SettingsMenu() {
       <div className={`${styles.overlay} ${modalShow ? styles.open : ""}`}>
         <div className={styles.panel}>
           <div className={styles.options}>
-            <BackgroundImage />
+            <BackgroundImage onSelect={service.selectBackground} />
             <Timezone />
             <RangeOptions />
             <Colors />

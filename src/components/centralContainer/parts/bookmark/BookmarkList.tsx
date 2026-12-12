@@ -1,12 +1,12 @@
 import { memo } from "react";
-import { useSettings } from "../../../../redux/hooks";
+import { useMedia, usePreference } from "../../../../settings/hooks";
 import { iconsList } from "./iconsList";
 import styles from "./BookmarkList.module.css";
 
 const BookmarkList = memo(function BookmarkList() {
-  const bookmarkLinks = useSettings((state) => state.bookmarkLinks);
-  const customIcons = useSettings((state) => state.customIcons);
-  const textIconColor = useSettings((state) => state.textIconColor);
+  const bookmarkLinks = usePreference("bookmarkLinks");
+  const customIcons = useMedia("customIcons");
+  const textIconColor = usePreference("textIconColor");
 
   function filterUrl(url: string) {
     const match = url.match(

@@ -1,4 +1,5 @@
-import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
+import { usePreference, useSettingsDispatch } from "../../../settings/hooks";
+import { preferencesChanged } from "../../../settings/preferencesSlice";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 
 import controls from "./controls.module.css";
@@ -6,18 +7,14 @@ import styles from "./colors.module.css";
 
 export default function Colors() {
   const dispatch = useSettingsDispatch();
-  const backgroundColor = useSettings((state) => state.backgroundColor);
-  const textIconColor = useSettings((state) => state.textIconColor);
+  const backgroundColor = usePreference("backgroundColor");
+  const textIconColor = usePreference("textIconColor");
 
   function setColor(
     color: string,
     item: "backgroundColor" | "textIconColor"
   ) {
-    dispatch({
-      type: "SET_STATE_ITEM",
-      item: item,
-      value: color,
-    });
+    dispatch(preferencesChanged({ [item]: color }));
   }
 
   return (

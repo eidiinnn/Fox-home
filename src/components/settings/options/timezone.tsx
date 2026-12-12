@@ -1,14 +1,15 @@
-import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
+import { usePreference, useSettingsDispatch } from "../../../settings/hooks";
+import { preferencesChanged } from "../../../settings/preferencesSlice";
 
 import controls from "./controls.module.css";
 import styles from "./timezone.module.css";
 
 export default function Timezone() {
-  const timezone = useSettings((state) => state.timezone);
+  const timezone = usePreference("timezone");
   const dispatch = useSettingsDispatch();
 
   function setTimezoneValue(value: string) {
-    dispatch({ type: "SET_STATE_ITEM", item: "timezone", value: value });
+    dispatch(preferencesChanged({ timezone: value }));
   }
 
   return (

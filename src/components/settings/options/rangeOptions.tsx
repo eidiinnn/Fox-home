@@ -1,5 +1,6 @@
-import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
-import type { RangeValue } from "../../../redux/types";
+import { usePreference, useSettingsDispatch } from "../../../settings/hooks";
+import { preferencesChanged } from "../../../settings/preferencesSlice";
+import type { RangeValue } from "../../../settings/types";
 import controls from "./controls.module.css";
 
 interface RangeOption {
@@ -21,7 +22,7 @@ export default function BorderRadius() {
   const dispatch = useSettingsDispatch();
 
   function setBorderRadius(value: string, stateName: RangeSetting) {
-    dispatch({ type: "SET_STATE_ITEM", item: stateName, value: value });
+    dispatch(preferencesChanged({ [stateName]: value }));
   }
 
   const options: RangeOption[] = [
@@ -30,7 +31,7 @@ export default function BorderRadius() {
       step: "0.2",
       min: "0",
       max: "50",
-      state: useSettings((state) => state.borderRadius),
+      state: usePreference("borderRadius"),
       setState: "borderRadius",
     },
     {
@@ -38,7 +39,7 @@ export default function BorderRadius() {
       step: "0.1",
       min: "0",
       max: "10",
-      state: useSettings((state) => state.blurLevel),
+      state: usePreference("blurLevel"),
       setState: "blurLevel",
     },
     {
@@ -46,7 +47,7 @@ export default function BorderRadius() {
       step: "0.05",
       min: "0",
       max: "1",
-      state: useSettings((state) => state.backgroundColorOpacity),
+      state: usePreference("backgroundColorOpacity"),
       setState: "backgroundColorOpacity",
     },
     {
@@ -54,7 +55,7 @@ export default function BorderRadius() {
       step: "0.05",
       min: "0",
       max: "25",
-      state: useSettings((state) => state.backdropFilterBlur),
+      state: usePreference("backdropFilterBlur"),
       setState: "backdropFilterBlur",
     },
   ];

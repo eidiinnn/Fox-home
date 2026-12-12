@@ -1,5 +1,8 @@
 import { useState, type ChangeEvent, type MouseEvent } from "react";
-import { useSettings, useSettingsDispatch } from "../../../redux/hooks";
+import { useMedia, usePreference, useSettingsDispatch } from "../../../settings/hooks";
+import { preferencesChanged } from "../../../settings/preferencesSlice";
+import { customIconsChanged } from "../../../settings/mediaSlice";
+import { findCustomIcon, removeCustomIcon, setCustomIcon } from "../../../features/bookmarks/customIcons";
 import { isBookmarkUrl } from "./bookmarkUrl";
 import { readAsDataUrl } from "./readAsDataUrl";
 import Popover from '@mui/material/Popover';
@@ -11,8 +14,8 @@ import styles from "./bookmark.module.css";
 
 export default function Bookmark() {
   const dispatch = useSettingsDispatch();
-  const bookmark = useSettings((state) => state.bookmarkLinks);
-  const customIcons = useSettings((state) => state.customIcons);
+  const bookmark = usePreference("bookmarkLinks");
+  const customIcons = useMedia("customIcons");
 
   async function correctUrlIndicator(target: HTMLInputElement) {
     const url = target.value;
@@ -27,33 +30,15 @@ export default function Bookmark() {
   ) {
     const change = [...bookmark];
     change[index] = event.target.value;
-    dispatch({ type: "SET_STATE_ITEM", item: "bookmarkLinks", value: change });
+    dispatch(preferencesChanged({ bookmarkLinks: change }));
     correctUrlIndicator(event.target);
   }
 
   function inputRemove(index: number) {
-    const bookmarkToDispatch = [...bookmark];
-
-    const customIconChange = [...(customIcons ?? [])];
-    const domainIndex = customIconChange
-      .map((v) => v.domain)
-      .indexOf(bookmarkToDispatch[index]);
-
-    if (domainIndex >= 0) {
-      customIconChange[domainIndex].icon = "noIcon";
-      dispatch({
-        type: "SET_STATE_ITEM",
-        item: "customIcons",
-        value: customIconChange,
-      });
-    }
-
-    bookmarkToDispatch.splice(index, 1);
-    dispatch({
-      type: "SET_STATE_ITEM",
-      item: "bookmarkLinks",
-      value: bookmarkToDispatch,
-    });
+    dispatch(customIconsChanged(removeCustomIcon(customIcons, bookmark[index])));
+    dispatch(
+      preferencesChanged({ bookmarkLinks: bookmark.filter((_, i) => i !== index) })
+    );
   }
 
   function addNewInput() {
@@ -63,7 +48,7 @@ export default function Bookmark() {
 
   function addNewInputOnClick() {
     const change = [...bookmark, ""];
-    dispatch({ type: "SET_STATE_ITEM", item: "bookmarkLinks", value: change });
+    dispatch(preferencesChanged({ bookmarkLinks: change }));
   }
 
   async function addCustomIconToAUrl(event: ChangeEvent<HTMLInputElement>) {
@@ -74,34 +59,14 @@ export default function Bookmark() {
     }
 
     const icon = await readAsDataUrl(file);
-    const customIconsToDispatch = [...(customIcons ?? [])];
-
-    const domainIndex = customIconsToDispatch.map((v) => v.domain).indexOf(urlToCustom);
-    if (domainIndex >= 0) customIconsToDispatch[domainIndex].icon = icon;
-    else customIconsToDispatch.push({ domain: urlToCustom, icon });
-
-    dispatch({
-      type: "SET_STATE_ITEM",
-      item: "customIcons",
-      value: customIconsToDispatch,
-    });
+    dispatch(customIconsChanged(setCustomIcon(customIcons, urlToCustom, icon)));
     handleClose();
   }
 
   function iconRemove() {
-    if (!customIcons || !urlToCustom) return null;
+    if (!urlToCustom || !findCustomIcon(customIcons, urlToCustom)) return;
 
-    const customIconsToDispatch = [...customIcons];
-    const domainIndex = customIconsToDispatch.map((v) => v.domain).indexOf(urlToCustom);
-
-    if (domainIndex < 0) return null;
-
-    customIconsToDispatch[domainIndex].icon = "noIcon";
-    dispatch({
-      type: "SET_STATE_ITEM",
-      item: "customIcons",
-      value: customIconsToDispatch,
-    });
+    dispatch(customIconsChanged(removeCustomIcon(customIcons, urlToCustom)));
     handleClose();
   }
 

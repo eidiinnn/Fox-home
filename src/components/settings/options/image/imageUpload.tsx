@@ -1,7 +1,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import CropImage from "./cropImage";
 import Resizer from "react-image-file-resizer";
-import { useSettingsDispatch } from "../../../../redux/hooks";
+import type { BackgroundFiles } from "../../../../settings/types";
 import controls from "../controls.module.css";
 
 function resizeFile(file: Blob): Promise<Blob> {
@@ -22,10 +22,13 @@ function resizeFile(file: Blob): Promise<Blob> {
   });
 }
 
-export default function BackgroundImage() {
+interface BackgroundImageProps {
+  onSelect: (files: BackgroundFiles) => void;
+}
+
+export default function BackgroundImage({ onSelect }: BackgroundImageProps) {
   const [image, setImage] = useState<Blob | null>(null);
   const uploadInput = useRef<HTMLInputElement>(null);
-  const dispatch = useSettingsDispatch();
 
   async function imageUploadOnDone(event: ChangeEvent<HTMLInputElement>) {
     const blobImage = new Blob([...(event.target.files ?? [])], { type: "image/png" });
@@ -40,19 +43,7 @@ export default function BackgroundImage() {
   function saveImage(cropImage: Blob) {
     if (!image) return;
 
-    dispatch({
-      type: "SET_STATE_ITEM",
-      item: "imagesFromDB",
-      value: {
-        image: URL.createObjectURL(image),
-        cropImage: URL.createObjectURL(cropImage),
-        blob: {
-          image,
-          cropImage
-        }
-      },
-    });
-    dispatch({ type: "SET_STATE_ITEM", item: "customImage", value: true });
+    onSelect({ image, crop: cropImage });
     setImage(null);
     if (uploadInput.current) uploadInput.current.value = "";
   }

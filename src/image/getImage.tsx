@@ -1,4 +1,4 @@
-import { useSettings } from "../redux/hooks";
+import { useMedia, usePreference } from "../settings/hooks";
 import styles from "./getImage.module.css";
 import defaultImage from "./defaultImage.jpg";
 
@@ -7,15 +7,15 @@ interface GetImageProps {
 }
 
 export default function GetImage(props: GetImageProps) {
-  const imageFromDB = useSettings((state) => state.imagesFromDB);
-  const blurLevel = useSettings((state) => state.blurLevel);
-  const borderRadius = useSettings((state) => state.borderRadius);
+  const imageFromDB = useMedia("background");
+  const blurLevel = usePreference("blurLevel");
+  const borderRadius = usePreference("borderRadius");
 
   function selectImage() {
-    if (imageFromDB && imageFromDB.image && imageFromDB.cropImage) {
+    if (imageFromDB && imageFromDB.imageUrl && imageFromDB.cropUrl) {
       return {
-        background: imageFromDB.image,
-        CentralContainerImage: imageFromDB.cropImage,
+        background: imageFromDB.imageUrl,
+        CentralContainerImage: imageFromDB.cropUrl,
       };
     } else {
       return {

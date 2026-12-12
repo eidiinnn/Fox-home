@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSettings } from "../../../redux/hooks";
+import { usePreference } from "../../../settings/hooks";
 
 import { formatTime } from "./formatTime";
 import styles from "./clockComponent.module.css";
@@ -7,8 +7,8 @@ import styles from "./clockComponent.module.css";
 const TICK_MS = 1000;
 
 export default function ClockComponent() {
-  const twelveHours = useSettings((state) => state.AmPmTimerFormat);
-  const timezone = useSettings((state) => state.timezone);
+  const twelveHours = usePreference("AmPmTimerFormat");
+  const timezone = usePreference("timezone");
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
